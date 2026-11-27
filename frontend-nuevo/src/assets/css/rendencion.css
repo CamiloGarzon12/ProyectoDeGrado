@@ -1,0 +1,269 @@
+
+/* =========================
+   TARJETA CONTENEDORA
+========================= */
+
+.rd-card-table {
+    border: 1px solid #2196f3;
+    border-radius: 8px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.rd-table-scroll {
+    max-height: max(240px, calc(100vh - 300px));
+    overflow: auto;
+}
+
+.rd-header-icon {
+    color: #0d47a1;
+    font-size: 1.2rem;
+}
+
+.rd-header-title {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* =========================
+   BUSCADOR
+========================= */
+
+.rd-search-input {
+    width: 100%;
+    height: 45px;
+    padding: 0 15px 0 42px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.rd-search-input:focus {
+    border-color: #2563eb;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* =========================
+   TABLA
+========================= */
+
+.rd-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    table-layout: fixed;
+}
+
+.rd-table th {
+    padding: 18px 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #1f2937;
+    text-align: center;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.rd-table td {
+    padding: 20px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #1e293b;
+    vertical-align: middle;
+    transition: background-color 0.2s ease;
+}
+
+.rd-table tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+.rd-empty-state {
+    padding: 40px;
+    text-align: center;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.puntos-negativos {
+    color: #ef4444;
+    font-weight: 700;
+}
+
+.status-badge {
+    display: inline-block;
+    min-width: 100px;
+    padding: 6px 16px;
+    background-color: #2563eb;
+    color: #fff;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* =========================
+   BOTONES
+========================= */
+
+.rd-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.rd-btn-search {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 10px;
+    background: #6b7280;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.rd-btn-search:hover {
+    background: #4b5563;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.rd-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.55);
+}
+
+.rd-modal-content {
+    position: relative;
+    width: 95%;
+    max-width: 560px;
+    padding: 30px;
+    background: #fff;
+    border: 3px solid #ffc107;
+    border-radius: 20px;
+    animation: rdModalFade 0.25s ease;
+}
+
+.rd-title-main {
+    margin: 0 0 20px;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #1e293b;
+    text-align: center;
+}
+
+@keyframes rdModalFade {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   FORMULARIO
+========================= */
+
+.rd-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.rd-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.rd-form-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.rd-form-input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #1e293b;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.rd-form-input:focus {
+    border-color: #2563eb;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+.rd-form-input.rd-input-readonly {
+    background: #eef2f7;
+    color: #475569;
+    font-weight: 600;
+    cursor: default;
+}
+
+.rd-student-info-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 14px 16px;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    background: #f0fdf4;
+    color: #15803d;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+    .rd-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .rd-table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .rd-modal-content {
+        padding: 22px;
+    }
+}

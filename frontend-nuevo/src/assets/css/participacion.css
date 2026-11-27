@@ -1,0 +1,186 @@
+
+/* =========================
+   LAYOUT
+========================= */
+
+.participacion-grid {
+    display: grid;
+    grid-template-columns: minmax(400px, 0.85fr) minmax(500px, 1.3fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.participacion-page-header {
+    width: 100%;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.participacion-page-title {
+    display: block;
+    margin: 0 0 6px 0;
+    padding: 0;
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.1;
+    text-align: left;
+}
+
+.participacion-page-subtitle {
+    display: block;
+    margin: 0;
+    padding: 0;
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: #64748b;
+    line-height: 1.4;
+    text-align: left;
+}
+
+/* =========================
+   FORMULARIO DE REGISTRO
+========================= */
+
+.form-card {
+    background: #fff;
+    border: 1px solid #cce3ff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.participacion-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 14px;
+    column-gap: 16px;
+    padding: 18px 20px;
+}
+
+.participacion-form .form-group label {
+    white-space: nowrap;
+}
+
+.codigo-estudiante-group {
+    grid-column: 1 / -1;
+}
+
+.participacion-form .form-error-alert,
+.participacion-form .btn-submit-form {
+    grid-column: 1 / -1;
+}
+
+.total-puntos-box {
+    height: 38px;
+    border: 1px solid #004fb6;
+    border-radius: 8px;
+    background: #eff6ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2563eb;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.form-control.readonly-input {
+    background-color: #f8f9fa;
+    cursor: default;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+    padding: 8px 12px;
+    display: block;
+}
+
+.btn-submit-form {
+    background-color: #004fb6;
+    color: #fff;
+    width: 100%;
+    padding: 12px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.btn-submit-form:hover {
+    background-color: #003a85;
+}
+
+/* =========================
+   TABLA
+========================= */
+
+.participacion-table {
+    table-layout: fixed;
+}
+
+/* ANCHOS DE COLUMNA */
+.participacion-table th:nth-child(1),
+.participacion-table td:nth-child(1) {
+    width: 28%;
+}
+
+.participacion-table th:nth-child(2),
+.participacion-table td:nth-child(2) {
+    width: 25%;
+}
+
+.participacion-table th:nth-child(3),
+.participacion-table td:nth-child(3) {
+    width: 17%;
+    text-align: center;
+}
+
+.participacion-table th:nth-child(4),
+.participacion-table td:nth-child(4) {
+    width: 15%;
+    text-align: center;
+}
+
+.participacion-table th:nth-child(5),
+.participacion-table td:nth-child(5) {
+    width: 15%;
+    text-align: center;
+}
+
+.participacion-table th {
+    white-space: nowrap;
+}
+
+.participacion-table td {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+    .participacion-table {
+        min-width: 650px;
+    }
+
+    .participacion-table th,
+    .participacion-table td {
+        padding: 10px 8px;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 700px) {
+    .participacion-grid,
+    .participacion-form {
+        grid-template-columns: 1fr;
+    }
+
+    .participacion-form .form-error-alert,
+    .participacion-form .total-puntos-box,
+    .participacion-form .btn-submit-form,
+    .codigo-estudiante-group {
+        grid-column: 1;
+    }
+}

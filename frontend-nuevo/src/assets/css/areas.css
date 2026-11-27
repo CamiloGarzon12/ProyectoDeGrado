@@ -1,0 +1,45 @@
+
+/* =========================
+   ENCABEZADO DE LA TARJETA
+========================= */
+
+.table-card .card-header {
+    padding: 15px 20px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #000000;
+    gap: 10px;
+    border-bottom: 1px solid #e0e8f0;
+}
+
+/* =========================
+   TABLA
+========================= */
+
+.areas-table {
+    width: 100%;
+    table-layout: auto;
+}
+
+/* ANCHOS DE COLUMNA */
+.areas-table th:nth-child(1),
+.areas-table td:nth-child(1) {
+    width: 30%;
+}
+
+.areas-table th:nth-child(2),
+.areas-table td:nth-child(2) {
+    width: 70%;
+}
+
+.areas-table th {
+    background-color: #fff;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.areas-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid #f1f1f1;
+    vertical-align: top;
+    line-height: 1.5;
+}

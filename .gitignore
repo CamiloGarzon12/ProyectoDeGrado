@@ -1,0 +1,19 @@
+node_modules/
+
+# Builds
+**/dist/
+
+# Expo (caché generada)
+.expo/
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/

@@ -1,0 +1,401 @@
+
+/* =========================
+   CONTENEDOR PRINCIPAL
+========================= */
+
+.dashboard-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* =========================
+   RESUMEN
+========================= */
+
+.dashboard-summary-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+/* 3 tarjetas: 1 o 3 columnas. Nunca 2, para no dejar una sola abajo. */
+@media (min-width: 1060px) {
+    .dashboard-summary-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.dashboard-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: all 0.2s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-info span {
+    margin-bottom: 4px;
+    font-size: 0.95rem;
+    color: #666;
+}
+
+.dashboard-info strong {
+    font-size: 2rem;
+    color: #111827;
+}
+
+/* =========================
+   GRID GENERAL Y PANELES
+========================= */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+}
+
+/* 4 paneles: 1, 2 o 4 columnas. Nunca 3, porque 3+1 deja un panel solo abajo. */
+@media (min-width: 901px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 2200px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.dashboard-panel {
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.panel-header {
+    margin-bottom: 20px;
+}
+
+.panel-header h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #374151;
+}
+
+/* =========================
+   RANKING
+========================= */
+
+.ranking-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.ranking-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px;
+    background: #f8fafc;
+    border: 1px solid #edf2f7;
+    border-radius: 16px;
+    transition: all 0.2s ease;
+}
+
+.ranking-card:hover {
+    transform: scale(1.01);
+}
+
+/* ACENTO SEGUN PUESTO (ranking-1 / ranking-2 / ranking-3) */
+.ranking-1 {
+    border-color: #ff7a18;
+    background: linear-gradient(135deg, #fff7ed, #f8fafc);
+}
+
+.ranking-2 {
+    border-color: #7c3aed;
+    background: linear-gradient(135deg, #faf5ff, #f8fafc);
+}
+
+.ranking-3 {
+    border-color: #2563eb;
+    background: linear-gradient(135deg, #eff6ff, #f8fafc);
+}
+
+.ranking-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.ranking-position {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 90px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.rank-radiant {
+    background: linear-gradient(135deg, #ff7a18, #ffb347);
+    box-shadow: 0 4px 10px rgba(255, 122, 24, 0.3);
+}
+
+.rank-inmortal {
+    background: linear-gradient(135deg, #a855f7, #7c3aed);
+    box-shadow: 0 4px 10px rgba(124, 58, 237, 0.3);
+}
+
+.rank-diamond {
+    background: linear-gradient(135deg, #38bdf8, #2563eb);
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+}
+
+.ranking-resto-position {
+    color: #000;
+}
+
+.ranking-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ranking-info strong {
+    font-size: 1rem;
+    color: #111827;
+}
+
+.ranking-info span {
+    font-size: 0.88rem;
+    color: #6b7280;
+}
+
+.ranking-points {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #2563eb;
+}
+
+.ranking-points small {
+    font-size: 0.9rem;
+}
+
+.ranking-ver-mas {
+    margin-top: 10px;
+    color: #777;
+    font-size: 12px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.ranking-ver-mas:hover {
+    text-decoration: underline;
+}
+
+.ranking-resto {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 15px;
+}
+
+/* =========================
+   AREA MAS ACTIVA
+========================= */
+
+.area-dashboard-card {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    padding: 24px;
+    background: linear-gradient(135deg, #eff6ff, #f8fafc);
+    border-radius: 18px;
+}
+
+.area-top {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.area-icon-dashboard {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    background: #2563eb;
+    color: #fff;
+    border-radius: 18px;
+    font-size: 1.8rem;
+}
+
+.area-top h2 {
+    margin-bottom: 4px;
+    font-size: 1.5rem;
+    color: #111827;
+}
+
+.area-top p {
+    font-size: 0.92rem;
+    color: #6b7280;
+}
+
+.area-stats {
+    display: flex;
+    gap: 16px;
+}
+
+.mini-stat {
+    flex: 1;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+}
+
+.mini-stat span {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+.mini-stat strong {
+    font-size: 1.4rem;
+    color: #111827;
+}
+
+/* =========================
+   PRODUCTOS MAS REDIMIDOS
+========================= */
+
+.productos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+}
+
+.producto-dashboard-card {
+    overflow: hidden;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    transition: all 0.2s ease;
+}
+
+.producto-dashboard-card:hover {
+    transform: translateY(-4px);
+}
+
+.producto-dashboard-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+.producto-dashboard-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+}
+
+.producto-dashboard-info span {
+    color: #2563eb;
+    font-weight: 700;
+}
+
+.producto-dashboard-info strong {
+    color: #111827;
+}
+
+/* =========================
+   ULTIMA ACTIVIDAD
+========================= */
+
+.actividad-dashboard-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px;
+    background: #f8fafc;
+    border-radius: 18px;
+}
+
+.actividad-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.actividad-content h2 {
+    font-size: 1.4rem;
+    color: #111827;
+}
+
+.actividad-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.actividad-tags span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 30px;
+    color: #374151;
+    font-size: 0.88rem;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+    .dashboard-grid,
+    .dashboard-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .actividad-dashboard-card {
+        flex-direction: column;
+    }
+
+    .area-stats {
+        flex-direction: column;
+    }
+}

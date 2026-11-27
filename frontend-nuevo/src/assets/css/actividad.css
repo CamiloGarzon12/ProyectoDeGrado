@@ -1,0 +1,207 @@
+
+/* =========================
+   WRAPPER Y TABLA
+========================= */
+
+.actividades-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    max-height: max(240px, calc(100vh - 300px));
+    overflow-x: auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.actividades-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    text-align: center;
+    table-layout: fixed;
+}
+
+/* ANCHOS DE COLUMNA */
+.actividades-table th:nth-child(1),
+.actividades-table td:nth-child(1) {
+    width: 30%;
+}
+
+.actividades-table th:nth-child(2),
+.actividades-table td:nth-child(2) {
+    width: 14%;
+}
+
+.actividades-table th:nth-child(3),
+.actividades-table td:nth-child(3) {
+    width: 14%;
+}
+
+.actividades-table th:nth-child(4),
+.actividades-table td:nth-child(4) {
+    width: 14%;
+}
+
+.actividades-table th:nth-child(5),
+.actividades-table td:nth-child(5) {
+    width: 9%;
+}
+
+.actividades-table th:nth-child(6),
+.actividades-table td:nth-child(6) {
+    width: 16%;
+}
+
+.actividades-table th:nth-child(7),
+.actividades-table td:nth-child(7) {
+    width: 11%;
+}
+
+.actividades-table th {
+    color: #1f2937;
+    font-weight: 600;
+    font-size: 0.8rem;
+    padding: 10px 15px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.actividades-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+    font-size: 0.85rem;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.actividades-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* =========================
+   CONTENIDO DE CELDAS
+========================= */
+
+.actividad-card-info {
+    display: flex;
+    text-align: left;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.actividad-card-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #111827;
+    line-height: 1.3;
+}
+
+.actividad-card-description {
+    font-size: 0.82rem;
+    color: #6b7280;
+    line-height: 1.4;
+}
+
+.actividad-cell-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    text-align: center;
+}
+
+.actividad-pill-points {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 12px;
+    background-color: #004fb6;
+    border-radius: 50px;
+    color: white;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.cupos-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    white-space: nowrap;
+}
+
+.cupos-numeros {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.cupos-disponibles {
+    font-size: 0.7rem;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+/* =========================
+   ACCIONES DE FILA
+========================= */
+
+.actividad-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.actividad-btn-icon {
+    border: none !important;
+    background: transparent !important;
+    cursor: pointer;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.actividad-btn-icon i {
+    pointer-events: none;
+    font-size: 1.1rem;
+}
+
+.actividad-btn-icon.edit i {
+    color: #004fb6 !important;
+}
+
+.actividad-btn-icon.delete i {
+    color: #dc3545 !important;
+}
+
+.actividad-btn-icon.edit:hover {
+    background-color: #004fb6 !important;
+    box-shadow: 0 0 12px rgba(0, 79, 182, 0.45);
+}
+
+.actividad-btn-icon.edit:hover i {
+    color: white !important;
+}
+
+.actividad-btn-icon.delete:hover {
+    background-color: #dc3545 !important;
+    box-shadow: 0 0 12px rgba(220, 53, 69, 0.45);
+}
+
+.actividad-btn-icon.delete:hover i {
+    color: white !important;
+}
+
+.actividad-btn-icon:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+}

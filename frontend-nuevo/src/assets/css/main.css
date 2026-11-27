@@ -1,0 +1,466 @@
+
+:root {
+    --bg-dark: #3a3a3a;
+    --bg-darker: #2e2e2e;
+    --bg-light: #f4f6f9;
+    --text-light: #ffffff;
+    --text-dark: #333333;
+    --text-muted: #6c757d;
+    --border-color: #e0e0e0;
+    --border: #e2e8f0;
+    --accent-blue: #004fb6;
+    --accent-green: #198754;
+    --accent-yellow: #ffc107;
+}
+
+.app-container {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+    width: 260px;
+    min-width: 260px;
+    background-color: #2c2c2c;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+
+.sidebar-nav {
+    padding: 15px 5px;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-item {
+    margin-bottom: 6px;
+    width: 100%;
+}
+
+.nav-item a {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 12px 15px;
+    color: #cccccc;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.2s;
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.nav-item a i {
+    width: 25px;
+    min-width: 25px;
+    margin-right: 12px;
+    font-size: 1.1rem;
+    display: flex;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #cccccc;
+}
+
+.nav-item a span {
+    display: block;
+    text-align: left;
+    flex: 1;
+}
+
+.nav-item:hover a {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-item:hover a i {
+    color: #ffffff;
+}
+
+.nav-item.active a {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid #ffffff;
+}
+
+.nav-item.active a i {
+    color: #ffffff;
+}
+
+/* SIDEBAR COLAPSADO EN ESCRITORIO */
+.sidebar.collapsed {
+    width: 80px;
+    min-width: 80px;
+}
+
+.sidebar.collapsed .nav-item a {
+    justify-content: center;
+    padding: 14px 10px;
+}
+
+.sidebar.collapsed .nav-item a span {
+    display: none;
+}
+
+.sidebar.collapsed .nav-item a i {
+    margin-right: 0;
+    font-size: 1.2rem;
+}
+
+/* =========================
+   CONTENEDOR PRINCIPAL
+========================= */
+
+.main-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    transition: margin-left 0.3s ease;
+}
+
+.content-area {
+    padding: 20px;
+    overflow-y: auto;
+    height: calc(100vh - 60px);
+}
+
+/* =========================
+   TOPBAR
+========================= */
+
+.topbar {
+    background-color: var(--bg-darker);
+    color: #ffffff;
+    height: 60px;
+    min-height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 25px;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.topbar-left h1 {
+    color: #ffffff;
+    font-size: 1.1em;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.topbar-right .user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.user-profile .avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+}
+
+.user-name {
+    font-size: 0.9em;
+}
+
+.topbar-separator {
+    width: 1px;
+    height: 24px;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.menu-toggle-btn {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 1.5em;
+    cursor: pointer;
+}
+
+/* =========================
+   DROPDOWN DE PERFIL
+========================= */
+
+.profile-dropdown {
+    position: absolute;
+    top: 65px;
+    right: 20px;
+    background: #ffffff;
+    width: 440px;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    padding: 18px;
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.profile-dropdown.show {
+    display: flex;
+}
+
+.periodo-banner {
+    background-color: #bdf2f8;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    color: #1a1a1a;
+    font-weight: 500;
+}
+
+.welcome-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.welcome-section h2 {
+    font-size: 2.75rem;
+    margin: 0;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.welcome-logo {
+    height: 85px;
+    width: auto;
+    object-fit: contain;
+}
+
+.blue-text {
+    color: #004fb6;
+}
+
+.yellow-text {
+    color: #ffd600;
+}
+
+.profile-content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    align-items: stretch;
+    width: 100%;
+}
+
+.profile-card-grey {
+    background-color: #f4f4f4;
+    border-left: 6px solid #bdf2f8;
+    border-radius: 8px;
+    padding: 16px 18px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.profile-card-header-flex {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 18px;
+    width: 100%;
+}
+
+.profile-avatar-large {
+    width: 70px;
+    height: 70px;
+    min-width: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-text-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.profile-text-info p {
+    margin: 2px 0;
+    color: #000;
+    text-align: left;
+}
+
+.profile-text-info h3 {
+    margin: 5px 0;
+    font-size: 20px;
+    color: #000;
+    font-weight: 450;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.profile-divider {
+    border: 0;
+    border-top: 2px solid #e0e0e0;
+    margin: 15px 0;
+}
+
+.profile-contact-grid {
+    border-radius: 8px;
+    padding: 0;
+    width: 100%;
+    box-sizing: border-box;
+    display: grid;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: #333;
+}
+
+.profile-contact-grid i {
+    width: 20px;
+    color: #000;
+}
+
+/* =========================
+   ACCIONES del desplegable de perfil
+   ========================= */
+
+.profile-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding-top: 4px;
+}
+
+.profile-btn-notificaciones,
+.profile-btn-logout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 168px;
+    height: 36px;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: #000000;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: filter 0.15s ease;
+}
+
+.profile-btn-notificaciones:hover,
+.profile-btn-logout:hover {
+    filter: brightness(0.93);
+}
+
+.profile-btn-notificaciones:focus-visible,
+.profile-btn-logout:focus-visible {
+    outline: 2px solid #004fb6;
+    outline-offset: 2px;
+}
+
+.profile-btn-notificaciones {
+    background-color: #69f0ae;
+}
+
+.profile-btn-logout {
+    background-color: #f2726a;
+}
+
+/* =========================
+   RESPONSIVE DEL SHELL
+========================= */
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        left: -260px;
+        top: 60px;
+        height: calc(100vh - 60px);
+        z-index: 2000;
+        transition: left 0.3s ease;
+        box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .sidebar.active-mobile {
+        left: 0;
+    }
+
+    .main-wrapper {
+        margin-left: 0 !important;
+        width: 100%;
+    }
+
+    .topbar {
+        padding: 10px 15px;
+        position: relative;
+        z-index: 2100;
+    }
+
+    .topbar-left {
+        min-width: 0;
+    }
+
+    .topbar-left h1 {
+        font-size: 0.9rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 150px;
+        min-width: 0;
+    }
+
+    .topbar-right {
+        flex-shrink: 0;
+        gap: 8px;
+    }
+
+    .user-name {
+        display: none;
+    }
+
+    .profile-dropdown {
+        width: 90vw;
+        right: -10px;
+        top: 60px;
+        padding: 15px;
+    }
+
+    .profile-content-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .welcome-section h2 {
+        font-size: 2rem;
+    }
+
+    .content-area {
+        padding: 12px;
+    }
+}

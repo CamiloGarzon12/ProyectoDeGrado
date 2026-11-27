@@ -1,0 +1,200 @@
+
+/* =========================
+   GRID DEL CATALOGO
+========================= */
+
+.catalogo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+    margin: 25px 20px 30px 20px;
+    padding: 5px;
+    width: calc(100% - 40px);
+    box-sizing: border-box;
+    justify-content: start;
+    align-items: start;
+}
+
+.productos-vacios {
+    grid-column: 1 / -1;
+    width: 100%;
+    display: flex;
+    justify-self: center;
+    align-items: center;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 450;
+    color: #030303;
+}
+
+/* =========================
+   TARJETA DE PRODUCTO
+========================= */
+
+.producto-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 18px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    min-height: 480px;
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.producto-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+.producto-img {
+    width: 100%;
+    height: 190px;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 18px;
+    background: #f3f4f6;
+    flex-shrink: 0;
+}
+
+.producto-img img,
+.producto-imagen {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.producto-titulo {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 10px;
+    line-height: 1.4;
+    min-height: 48px;
+    word-break: break-word;
+}
+
+.producto-desc {
+    color: #64748b;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 18px;
+    min-height: 70px;
+    overflow-wrap: break-word;
+}
+
+.producto-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8fafc;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+    color: #475569;
+}
+
+.stat-valor {
+    color: #f59e0b;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.stat-stock {
+    color: #16a34a;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.producto-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+}
+
+/* =========================
+   BOTONES DE ACCION
+========================= */
+
+.btn-editar {
+    flex: 1;
+    height: 44px;
+    border: 1px solid #004fb6;
+    background: #004fb6;
+    color: #ffffff;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-editar:hover {
+    background: #003f92;
+    border-color: #003f92;
+}
+
+.btn-eliminar {
+    width: 44px;
+    height: 44px;
+    border: 1px solid #dc3545;
+    background: #dc3545;
+    color: #ffffff;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-eliminar:hover {
+    background: #bb2d3b;
+    border-color: #bb2d3b;
+}
+
+/* =========================
+   PREVIEW DE IMAGEN (MODAL)
+========================= */
+
+.preview-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+.preview-editar {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 2px solid #e5e7eb;
+    background: #fff;
+    padding: 5px;
+    display: block;
+    margin: 0 auto;
+    box-shadow:
+        0 10px 24px rgba(0, 0, 0, .10),
+        0 4px 10px rgba(0, 0, 0, .06);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+    .catalogo-grid {
+        grid-template-columns: 1fr;
+    }
+}

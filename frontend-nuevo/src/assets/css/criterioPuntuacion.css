@@ -1,0 +1,103 @@
+
+/* =========================
+   TABLA
+========================= */
+
+.criterio-table {
+    table-layout: fixed;
+}
+
+/* ANCHOS DE COLUMNA */
+.criterio-table th:nth-child(1),
+.criterio-table td:nth-child(1) {
+    width: 24%;
+}
+
+.criterio-table th:nth-child(2),
+.criterio-table td:nth-child(2) {
+    width: 40%;
+}
+
+.criterio-table th:nth-child(3),
+.criterio-table td:nth-child(3) {
+    width: 16%;
+    text-align: center;
+}
+
+.criterio-table th:nth-child(4),
+.criterio-table td:nth-child(4) {
+    width: 20%;
+    text-align: center;
+}
+
+.criterio-table tbody tr.cp-row-hover:hover {
+    background-color: #f9fbff;
+}
+
+/* PUNTOS */
+.pill-puntos {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 12px;
+    min-width: 72px;
+    background-color: #004fb6;
+    color: #fff;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* =========================
+   ACCIONES DE FILA
+========================= */
+
+.cp-table-acciones {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.btn-alumbrar {
+    border: none !important;
+    background: transparent !important;
+    cursor: pointer;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+    flex-shrink: 0;
+}
+
+.btn-alumbrar i {
+    font-size: 1.2rem;
+    pointer-events: none;
+}
+
+.btn-alumbrar.edit i {
+    color: #004fb6 !important;
+}
+
+.btn-alumbrar.delete i {
+    color: #dc3545 !important;
+}
+
+.btn-alumbrar.edit:hover {
+    background-color: #004fb6 !important;
+}
+
+.btn-alumbrar.edit:hover i {
+    color: #fff !important;
+}
+
+.btn-alumbrar.delete:hover {
+    background-color: #dc3545 !important;
+}
+
+.btn-alumbrar.delete:hover i {
+    color: #fff !important;
+}
