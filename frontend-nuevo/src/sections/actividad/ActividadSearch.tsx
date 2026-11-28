@@ -1,3 +1,5 @@
+import { LimpiarFiltrosButton } from "../../components/LimpiarFiltrosButton";
+
 interface Props {
     busqueda: string;
     setBusqueda: (value: string) => void;
@@ -15,7 +17,15 @@ export const ActividadSearch = ({
     fechaFin,
     setFechaFin
 }: Props) => {
-    
+
+    const hayFiltros = !!(busqueda || fecha || fechaFin);
+
+    const limpiarFiltros = () => {
+        setBusqueda("");
+        setFecha("");
+        setFechaFin("");
+    };
+
     return (
         <section className="search-bar-container">
 
@@ -68,6 +78,12 @@ export const ActividadSearch = ({
                 </div>
 
             </div>
+
+            <LimpiarFiltrosButton
+                onLimpiar={limpiarFiltros}
+                disabled={!hayFiltros}
+                flotante
+            />
 
         </section>
 

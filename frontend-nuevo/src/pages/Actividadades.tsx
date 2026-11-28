@@ -26,8 +26,17 @@ from '../sections/actividad/ActividadSearch';
 import { ActividadTable }
 from '../sections/actividad/ActividadTable';
 
+import { ActividadTabs, type TabActividades }
+from '../sections/actividad/ActividadTabs';
+
 import { ActividadModal }
 from '../modals/actividad/ActividadModal';
+
+import { ActividadEstudiantesModal }
+from '../modals/actividad/ActividadEstudiantesModal';
+
+import { type EstudianteActividad }
+from '../interfaces/EstudianteActividad';
 
 import {
     alertaFechaInvalida,
@@ -50,7 +59,8 @@ const Actividades = () => {
         loading,
         crearActividad,
         actualizarActividad,
-        eliminarActividad
+        eliminarActividad,
+        obtenerEstudiantesActividad
     } = useActividades();
 
     const { areas } = useAreas();
@@ -60,6 +70,14 @@ const Actividades = () => {
     const [fechaBusquedaFin, setFechaBusquedaFin] = useState("");
     const [showCrear, setShowCrear] = useState(false);
     const [showEditar, setShowEditar] = useState(false);
+    const [tab, setTab] = useState<TabActividades>("activas");
+
+    const [showEstudiantes, setShowEstudiantes] = useState(false);
+    const [actividadSeleccionada, setActividadSeleccionada] =
+        useState<Actividad | null>(null);
+    const [estudiantesActividad, setEstudiantesActividad] =
+        useState<EstudianteActividad[]>([]);
+    const [cargandoEstudiantes, setCargandoEstudiantes] = useState(false);
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [intentoEnvio, setIntentoEnvio] = useState(false);
 
@@ -229,6 +247,25 @@ const Actividades = () => {
 
         }
     }
+
+    // =========================
+    // VER INSCRITOS
+    // =========================
+
+    async function abrirEstudiantes(actividad: Actividad) {
+
+        setActividadSeleccionada(actividad);
+        setEstudiantesActividad([]);
+        setShowEstudiantes(true);
+        setCargandoEstudiantes(true);
+
+        const inscritos =
+            await obtenerEstudiantesActividad(actividad.id_actividad);
+
+        setEstudiantesActividad(inscritos);
+        setCargandoEstudiantes(false);
+    }
+
     // =========================
     // EDITAR
     // =========================
@@ -251,8 +288,26 @@ const Actividades = () => {
     // FILTRO
     // =========================
 
+    const hoy = obtenerFechaHoy();
+
     const actividadesFiltradas =
         filtrarActividades(actividades, busqueda, fechaBusquedaInicio, fechaBusquedaFin);
+
+    const esActividadActiva = (actividad: Actividad) => {
+        const fecha = actividad.fecha_actividad?.split("T")[0];
+        return !!fecha && fecha >= hoy;
+    };
+
+    const actividadesActivas =
+        actividadesFiltradas.filter(esActividadActiva);
+
+    const actividadesInactivas =
+        actividadesFiltradas.filter(actividad => !esActividadActiva(actividad));
+
+    const actividadesVisibles =
+        tab === "activas"
+            ? actividadesActivas
+            : actividadesInactivas;
 
     // =========================
     // LOADING
@@ -296,10 +351,23 @@ const Actividades = () => {
                     setFechaFin={setFechaBusquedaFin}
                 />
 
+                <ActividadTabs
+                    tab={tab}
+                    onChange={setTab}
+                    totalActivas={actividadesActivas.length}
+                    totalInactivas={actividadesInactivas.length}
+                />
+
                 <ActividadTable
-                    actividades={actividadesFiltradas}
+                    actividades={actividadesVisibles}
                     onEdit={abrirFormularioEdicion}
                     onDelete={ejecutarEliminacion}
+                    onVerEstudiantes={abrirEstudiantes}
+                    mensajeVacio={
+                        tab === "activas"
+                            ? "No hay actividades activas para mostrar."
+                            : "No hay actividades inactivas para mostrar."
+                    }
                 />
 
             </section>
@@ -323,6 +391,19 @@ const Actividades = () => {
                         ? ejecutarCreacion
                         : ejecutarActualizacion
                 }
+            />
+
+            <ActividadEstudiantesModal
+                show={showEstudiantes}
+                actividad={actividadSeleccionada}
+                estudiantes={estudiantesActividad}
+                loading={cargandoEstudiantes}
+                onClose={() => {
+                    setShowEstudiantes(false);
+                    setActividadSeleccionada(null);
+                    setEstudiantesActividad([]);
+                    setCargandoEstudiantes(false);
+                }}
             />
 
         </section>

@@ -20,11 +20,13 @@ ChartJS.register(
 interface Props {
 
     metricas: ReporteArea[];
+    filtros?: React.ReactNode;
 
 }
 
 export const ReporteAreasGrafica = ({
-    metricas
+    metricas,
+    filtros
 }: Props) => {
 
     const data = {
@@ -103,6 +105,12 @@ export const ReporteAreasGrafica = ({
                 </h3>
 
             </div>
+
+            {filtros && (
+                <div className="reporte-filtros">
+                    {filtros}
+                </div>
+            )}
 
             <Doughnut
                 data={data}

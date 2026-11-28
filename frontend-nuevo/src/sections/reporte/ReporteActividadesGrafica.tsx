@@ -21,9 +21,15 @@ ChartJS.register(
     ChartDataLabels
 );
 
-interface Props {actividades: (Actividad & { inscritos: number })[];}
+interface Props {
+    actividades: (Actividad & { inscritos: number })[];
+    filtros?: React.ReactNode;
+}
 
-export const ReporteActividadesGrafica = ({ actividades }: Props) => {
+export const ReporteActividadesGrafica = ({
+    actividades,
+    filtros
+}: Props) => {
 
    const data = {
 
@@ -122,6 +128,12 @@ export const ReporteActividadesGrafica = ({ actividades }: Props) => {
                 </h3>
 
             </div>
+
+            {filtros && (
+                <div className="reporte-filtros">
+                    {filtros}
+                </div>
+            )}
 
             <Bar
                 data={data}

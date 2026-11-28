@@ -11,6 +11,8 @@ import { useReportes } from "../hooks/useReportes";
 
 import { type ReporteArea } from "../interfaces/Reporte";
 
+import { LimpiarFiltrosButton } from "../components/LimpiarFiltrosButton";
+
 import "../assets/css/reporte.css";
     
 const Reportes = () => {
@@ -27,6 +29,23 @@ const Reportes = () => {
     const [fechaHasta, setFechaHasta] = useState("");
     const [filtroPrograma, setFiltroPrograma] = useState("Todos");
     const [filtroFacultad,setFiltroFacultad] = useState("Todas");
+
+    const hayFiltrosActivos =
+        filtroArea !== "Todas" ||
+        filtroPrograma !== "Todos" ||
+        filtroFacultad !== "Todas" ||
+        busquedaActividad !== "" ||
+        fechaDesde !== "" ||
+        fechaHasta !== "";
+
+    const limpiarFiltros = () => {
+        setFiltroArea("Todas");
+        setFiltroPrograma("Todos");
+        setFiltroFacultad("Todas");
+        setBusquedaActividad("");
+        setFechaDesde("");
+        setFechaHasta("");
+    };
 
 
     const programas = useMemo(() => {
@@ -472,177 +491,190 @@ const Reportes = () => {
 
             </section>
 
-            {/* FILTRO PARTICIPACION */}
-            <section className="reporte-card">
+            {/* GRÁFICA ÁREAS + SUS FILTROS */}
+            <ReporteAreasGrafica
+                metricas={metricasReporte}
+                filtros={
+                    <>
 
-                <div className="card-header">
-                    <h3>Filtros Generales</h3>
-                </div>
+                        <div className="date-filters">
+                            <div className="date-box">
 
-                {/* Facultad y Programa */}
-                <div className="date-filters">
-                    <div className="date-box">
+                                <label>Facultad</label>
 
-                        <label>Facultad</label>
-
-                        <select
-                            value={filtroFacultad}
-                            onChange={(e) => {
-                                setFiltroFacultad(e.target.value);
-                                setFiltroPrograma("Todos");
-                            }}
-                        >
-
-                            {facultades.map((facultad) => (
-
-                                <option
-                                    key={facultad}
-                                    value={facultad}
+                                <select
+                                    value={filtroFacultad}
+                                    onChange={(e) => {
+                                        setFiltroFacultad(e.target.value);
+                                        setFiltroPrograma("Todos");
+                                    }}
                                 >
-                                    {facultad}
-                                </option>
 
-                            ))}
+                                    {facultades.map((facultad) => (
 
-                        </select>
+                                        <option
+                                            key={facultad}
+                                            value={facultad}
+                                        >
+                                            {facultad}
+                                        </option>
 
-                    </div>
+                                    ))}
 
-                    <div className="date-box">
+                                </select>
 
-                        <label>Programa</label>
+                            </div>
 
-                        <select
-                            value={filtroPrograma}
-                            onChange={(e) =>
-                                setFiltroPrograma(e.target.value)
-                            }
-                        >
+                            <div className="date-box">
 
-                            {programas.map((programa) => (
+                                <label>Programa</label>
 
-                                <option
-                                    key={programa}
-                                    value={programa}
+                                <select
+                                    value={filtroPrograma}
+                                    onChange={(e) =>
+                                        setFiltroPrograma(e.target.value)
+                                    }
                                 >
-                                    {programa}
-                                </option>
 
-                            ))}
+                                    {programas.map((programa) => (
 
-                        </select>
+                                        <option
+                                            key={programa}
+                                            value={programa}
+                                        >
+                                            {programa}
+                                        </option>
 
-                    </div>
+                                    ))}
 
-                </div>
+                                </select>
 
-                {/* Área */}
-                <div className="card-header" style={{ marginTop: "20px" }}>
-                    <h3>Filtrar Por Area</h3>
-                </div>
+                            </div>
+                        </div>
 
-                <div className="filtros-scroll">
+                        <div className="filtros-grupo">
 
-                    <button
-                        className={
-                            filtroArea === "Todas"
-                                ? "filter-card active"
-                                : "filter-card"
-                        }
-                        onClick={() => setFiltroArea("Todas")}
-                    >
-                        Todas
-                    </button>
+                            <span className="filter-title">Área</span>
 
-                    {areas.map((area) => (
+                            <div className="filtros-scroll">
 
-                        <button
-                            key={area.id_area}
-                            className={
-                                filtroArea === area.nombre_area
-                                    ? "filter-card active"
-                                    : "filter-card"
-                            }
-                            onClick={() =>
-                                setFiltroArea(area.nombre_area)
-                            }
-                        >
-                            {area.nombre_area}
-                        </button>
+                                <button
+                                    className={
+                                        filtroArea === "Todas"
+                                            ? "filter-card active"
+                                            : "filter-card"
+                                    }
+                                    onClick={() => setFiltroArea("Todas")}
+                                >
+                                    Todas
+                                </button>
 
-                    ))}
+                                {areas.map((area) => (
 
-                </div>
+                                    <button
+                                        key={area.id_area}
+                                        className={
+                                            filtroArea === area.nombre_area
+                                                ? "filter-card active"
+                                                : "filter-card"
+                                        }
+                                        onClick={() =>
+                                            setFiltroArea(area.nombre_area)
+                                        }
+                                    >
+                                        {area.nombre_area}
+                                    </button>
 
-            </section>
+                                ))}
 
-            {/* GRÁFICA ÁREAS */}
-            <ReporteAreasGrafica metricas={metricasReporte} />
+                            </div>
 
-            {/* FILTROS FECHAS + BUSQUEDA */}
-            <section className="reporte-card">
+                        </div>
 
-                <div className="card-header">
-                    <h3>Filtros</h3>
-                </div>
+                    </>
+                }
+            />
 
-                <div className="date-filters">
-
-                    <div className="date-box">
-
-                        <label>Desde</label>
-
-                        <input
-                            type="date"
-                            value={fechaDesde}
-                            onChange={(e) => {
-
-                                const nuevaFecha = e.target.value;
-
-                                setFechaDesde(nuevaFecha);
-
-                                //  Si la fecha hasta queda inválida la limpia
-                                if (fechaHasta && fechaHasta < nuevaFecha) {
-                                    setFechaHasta("");
-                                }
-                            }}
-                        />
-
-                    </div>
-
-                    <div className="date-box">
-
-                        <label>Hasta</label>
-
-                        <input
-                            type="date"
-                            value={fechaHasta}
-                            min={fechaDesde} // No deja escoger fechas menores
-                            onChange={(e) => setFechaHasta(e.target.value)}
-                        />
-
-                    </div>
-
-                </div>
-
-                <input
-                    type="text"
-                    placeholder="Buscar actividad..."
-                    value={busquedaActividad}
-                    onChange={(e) => setBusquedaActividad(e.target.value)}
-                    className="student-search"
-                />
-
-            </section>
-
-            {/* ACTIVIDADES */}
+            {/* GRÁFICA ACTIVIDADES + SUS FILTROS */}
             <ReporteActividadesGrafica
                 actividades={actividadesMasParticipacion}
-        />
+                filtros={
+                    <>
 
-            <button className="btnPDF" onClick={exportarExcel}>
-                Excel
-            </button>
+                        <div className="date-filters date-filters-actividades">
+
+                            <div className="date-box date-box-busqueda">
+
+                                <label>Buscar actividad</label>
+
+                                <input
+                                    type="text"
+                                    placeholder="Buscar actividad..."
+                                    value={busquedaActividad}
+                                    onChange={(e) => setBusquedaActividad(e.target.value)}
+                                    className="student-search"
+                                />
+
+                            </div>
+
+                            <div className="date-field date-box-fecha">
+
+                                <label>Desde</label>
+
+                                <input
+                                    type="date"
+                                    value={fechaDesde}
+                                    onChange={(e) => {
+
+                                        const nuevaFecha = e.target.value;
+
+                                        setFechaDesde(nuevaFecha);
+
+                                        //  Si la fecha hasta queda inválida la limpia
+                                        if (fechaHasta && fechaHasta < nuevaFecha) {
+                                            setFechaHasta("");
+                                        }
+                                    }}
+                                />
+
+                            </div>
+
+                            <div className="date-field date-box-fecha">
+
+                                <label>Hasta</label>
+
+                                <input
+                                    type="date"
+                                    value={fechaHasta}
+                                    min={fechaDesde} // No deja escoger fechas menores
+                                    onChange={(e) => setFechaHasta(e.target.value)}
+                                />
+
+                            </div>
+
+                        </div>
+
+                    </>
+                }
+            />
+
+            <div className="reporte-acciones">
+
+                <button
+                    className="btnPDF"
+                    onClick={exportarExcel}
+                    aria-label="Exportar excel"
+                    data-tooltip="Exportar excel"
+                >
+                    Excel
+                </button>
+
+                <LimpiarFiltrosButton
+                    onLimpiar={limpiarFiltros}
+                    disabled={!hayFiltrosActivos}
+                />
+
+            </div>
 
       
         </section>

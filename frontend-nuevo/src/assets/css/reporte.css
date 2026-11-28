@@ -61,6 +61,16 @@
     font-weight: 600;
 }
 
+/* Filtros propios de cada gráfica (mismo estilo que antes) */
+
+.reporte-filtros {
+    margin-bottom: 20px;
+}
+
+.reporte-filtros .filtros-grupo {
+    margin-bottom: 20px;
+}
+
 .reporte-card canvas {
     width: 100% !important;
     max-height: 420px;
@@ -93,7 +103,8 @@
 }
 
 .date-box input,
-.date-box select {
+.date-box select,
+.student-search {
     width: 100%;
     min-width: 220px;
     padding: 12px 14px;
@@ -102,7 +113,6 @@
     border: 1px solid #dbe2ea;
     border-radius: 12px;
     font-size: 14px;
-    cursor: pointer;
     outline: none;
     box-sizing: border-box;
     transition: all 0.25s ease;
@@ -114,14 +124,73 @@
 }
 
 .date-box input:hover,
-.date-box select:hover {
+.date-box select:hover,
+.student-search:hover {
     border-color: #2563eb;
 }
 
 .date-box input:focus,
-.date-box select:focus {
+.date-box select:focus,
+.student-search:focus {
     border-color: #2563eb;
     box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08);
+}
+
+/* =========================
+   FILTROS DE ACTIVIDADES
+   Búsqueda primero + fechas del mismo tamaño que Redenciones
+========================= */
+
+.date-filters-actividades {
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    gap: 18px;
+}
+
+.date-filters-actividades .date-box-busqueda {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.date-filters-actividades .date-box-fecha {
+    flex: 0 0 180px;
+}
+
+.date-filters-actividades label {
+    margin-bottom: 6px;
+    color: #475569;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.date-filters-actividades .date-field input {
+    height: 40px;
+    padding: 8px 12px;
+    color: #334155;
+    border-color: #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.date-filters-actividades .date-field input:focus {
+    border-color: #004fb6;
+    box-shadow: 0 0 0 3px rgba(0, 79, 182, 0.1);
+}
+
+@media (max-width: 520px) {
+    .date-filters-actividades {
+        gap: 10px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .date-filters-actividades::-webkit-scrollbar {
+        display: none;
+    }
+
+    .date-filters-actividades .date-box-busqueda {
+        flex: 0 0 180px;
+    }
 }
 
 /* =========================
@@ -171,17 +240,17 @@
 }
 
 /* =========================
-   BUSQUEDA DE ACTIVIDAD
+   ACCIONES FLOTANTES (LIMPIAR + EXCEL)
 ========================= */
 
-.student-search {
-    width: 100%;
-    margin-top: 20px;
-    padding: 14px;
-    border: 1px solid #dbe2ea;
-    border-radius: 12px;
-    outline: none;
-    box-sizing: border-box;
+.reporte-acciones {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
 /* =========================
@@ -189,15 +258,12 @@
 ========================= */
 
 .btnPDF {
-    position: fixed;
-    right: 25px;
-    bottom: 25px;
-    z-index: 999;
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 70px;
-    height: 70px;
+    width: 48px;
+    height: 48px;
     color: #fff;
     background: linear-gradient(135deg, #16a34a, #22c55e);
     border: none;
@@ -213,4 +279,17 @@
     background: linear-gradient(135deg, #15803d, #16a34a);
     box-shadow: 0 8px 18px rgba(34, 197, 94, 0.35);
     transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .reporte-acciones {
+        right: 16px;
+        bottom: 16px;
+        gap: 8px;
+    }
+
+    .btnPDF {
+        width: 44px;
+        height: 44px;
+    }
 }

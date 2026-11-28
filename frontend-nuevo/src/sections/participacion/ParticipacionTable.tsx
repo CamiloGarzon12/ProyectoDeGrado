@@ -1,4 +1,5 @@
 import { ParticipacionRow } from "../../components/ParticipacionRow";
+import { LimpiarFiltrosButton } from "../../components/LimpiarFiltrosButton";
 import { type Participacion } from "../../interfaces/Participacion";
 import { type Estudiante } from "../../interfaces/Estudiante";
 
@@ -26,6 +27,14 @@ export const ParticipacionTable = ({
     onEdit,
     onDelete
 }: Props) => {
+
+    const hayFiltros = !!(fechaInicio || fechaFin);
+
+    const limpiarFiltros = () => {
+        setFechaInicio("");
+        setFechaFin("");
+    };
+
     return (
 
         <section className="card table-card">
@@ -66,8 +75,15 @@ export const ParticipacionTable = ({
                         />
 
                     </div>
+
                 </div>
             </section>
+
+            <LimpiarFiltrosButton
+                onLimpiar={limpiarFiltros}
+                disabled={!hayFiltros}
+                flotante
+            />
             
             <div className="table-responsive">
 

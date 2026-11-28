@@ -522,6 +522,18 @@
     border-color: #004fb6;
 }
 
+/* =========================
+   CURSOR DE TEXTO AZUL
+   Mismo color que el cursor de escritura (#004fb6),
+   con halo blanco para que se vea en cualquier fondo.
+========================= */
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]),
+textarea {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='18' viewBox='0 0 12 18'%3E%3Cg stroke='%23ffffff' stroke-width='3' stroke-linecap='round'%3E%3Cline x1='6' y1='3' x2='6' y2='15'/%3E%3Cline x1='3' y1='3' x2='9' y2='3'/%3E%3Cline x1='3' y1='15' x2='9' y2='15'/%3E%3C/g%3E%3Cg stroke='%23004fb6' stroke-width='1.5' stroke-linecap='round'%3E%3Cline x1='6' y1='3' x2='6' y2='15'/%3E%3Cline x1='3' y1='3' x2='9' y2='3'/%3E%3Cline x1='3' y1='15' x2='9' y2='15'/%3E%3C/g%3E%3C/svg%3E") 6 9, text;
+    caret-color: #004fb6;
+}
+
 .required {
     color: red;
     font-weight: 700;

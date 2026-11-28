@@ -4,12 +4,14 @@ interface Props {
     actividad: Actividad;
     onEdit: (act: Actividad) => void;
     onDelete: (id: number) => void;
+    onVerEstudiantes: (act: Actividad) => void;
 }
 
 export const ActividadRow = ({
     actividad,
     onEdit,
-    onDelete
+    onDelete,
+    onVerEstudiantes
 }: Props) => {
 
     const fecha = actividad.fecha_actividad?.split('T')[0];
@@ -93,6 +95,20 @@ export const ActividadRow = ({
             <td>
 
                 <div className="actividad-actions">
+
+                    <button
+                        type="button"
+                        className="actividad-btn-icon view"
+                        onClick={() => onVerEstudiantes(actividad)}
+                        title={
+                            (actividad.inscritos ?? 0) > 0
+                                ? "Ver estudiantes inscritos"
+                                : "No hay estudiantes inscritos"
+                        }
+                        disabled={(actividad.inscritos ?? 0) === 0}
+                    >
+                        <i className="fa-solid fa-eye"></i>
+                    </button>
 
                     <button
                         className="actividad-btn-icon edit"

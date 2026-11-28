@@ -1,3 +1,5 @@
+import { LimpiarFiltrosButton } from "../../components/LimpiarFiltrosButton";
+
 type Props = {
     participaciones: any[];
     totalPuntos: number;
@@ -10,6 +12,13 @@ type Props = {
 };
 
 export const PuntosHistorial = ({ participaciones, totalPuntos, totalDescontados, fechaInicio, setFechaInicio, fechaFin, setFechaFin }: Props) => {
+
+    const hayFiltros = !!(fechaInicio || fechaFin);
+
+    const limpiarFiltros = () => {
+        setFechaInicio("");
+        setFechaFin("");
+    };
 
     const participacionesFiltradas = participaciones.filter((p) => {
         console.log("PARTICIPACIONES RECIBIDAS:", participaciones);
@@ -79,6 +88,12 @@ export const PuntosHistorial = ({ participaciones, totalPuntos, totalDescontados
                 </div>
 
             </section>
+
+            <LimpiarFiltrosButton
+                onLimpiar={limpiarFiltros}
+                disabled={!hayFiltros}
+                flotante
+            />
 
             <div className="tabla-scroll">
 

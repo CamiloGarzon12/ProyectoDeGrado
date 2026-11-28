@@ -578,4 +578,86 @@ router.delete("/:id", (request, response) => {
     );
 });
 
+// GET ESTUDIANTES INSCRITOS EN UNA ACTIVIDAD
+router.get("/:id/estudiantes", (request, response) => {
+
+    const id = request.params.id;
+
+    const sql = `
+        SELECT
+            p.id_participacion,
+            p.fecha_participacion,
+            p.tipo_participacion,
+
+            e.nombre_estudiante,
+            e.codigo_estudiante,
+            e.programa_estudiante,
+            e.facultad_estudiante,
+            e.correo_estudiante,
+            e.semestre_estudiante,
+
+            a.nombre_actividad,
+            a.puntos_actividad,
+
+            COALESCE(pc.criterios, '') AS criterios,
+            COALESCE(pc.puntos_criterio, 0) AS puntos_criterio
+
+        FROM participacion p
+
+        INNER JOIN estudiante e
+            ON e.id_estudiante = p.id_estudiante
+
+        INNER JOIN actividad a
+            ON a.id_actividad = p.id_actividad
+
+        LEFT JOIN (
+            SELECT
+                id_participacion,
+                GROUP_CONCAT(nombre_criterio_aplicado SEPARATOR ', ') AS criterios,
+                SUM(puntos_criterio_aplicado) AS puntos_criterio
+            FROM participacion_criterio
+            GROUP BY id_participacion
+        ) pc
+            ON pc.id_participacion = p.id_participacion
+
+        WHERE p.id_actividad = ?
+
+        ORDER BY e.nombre_estudiante
+    `;
+
+    db.query(sql, [id], (error, results) => {
+
+        if (error) {
+            console.error("Error al obtener los inscritos:", error);
+            return response.status(500).json({
+                mensaje: "Error al obtener los estudiantes inscritos.",
+                error: error.message
+            });
+        }
+
+        const estudiantes = results.map((registro) => {
+
+            const puntosActividad =
+                Number(registro.puntos_actividad || 0);
+
+            const puntosTipo =
+                Number(puntosExtra[registro.tipo_participacion] || 0);
+
+            const puntosCriterio =
+                Number(registro.puntos_criterio || 0);
+
+            return {
+                ...registro,
+                puntos_actividad: puntosActividad,
+                puntos_tipo: puntosTipo,
+                puntos_criterio: puntosCriterio,
+                puntos_totales:
+                    puntosActividad + puntosTipo + puntosCriterio
+            };
+        });
+
+        response.json(estudiantes);
+    });
+});
+
 module.exports = router;

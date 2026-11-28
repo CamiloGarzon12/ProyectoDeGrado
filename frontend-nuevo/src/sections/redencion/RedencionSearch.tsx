@@ -1,3 +1,5 @@
+import { LimpiarFiltrosButton } from "../../components/LimpiarFiltrosButton";
+
 interface Props {
 
     filtroEstudiante: string;
@@ -18,6 +20,14 @@ export const RedencionSearch = ({
     fechaFin,
     setFechaFin
 }: Props) => {
+
+    const hayFiltros = !!(filtroEstudiante || fechaInicio || fechaFin);
+
+    const limpiarFiltros = () => {
+        setFiltroEstudiante("");
+        setFechaInicio("");
+        setFechaFin("");
+    };
 
     return (
 
@@ -82,6 +92,12 @@ export const RedencionSearch = ({
                 </div>
 
             </div>
+
+            <LimpiarFiltrosButton
+                onLimpiar={limpiarFiltros}
+                disabled={!hayFiltros}
+                flotante
+            />
 
         </section>
 

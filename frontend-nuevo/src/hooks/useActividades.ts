@@ -1,6 +1,7 @@
 import { API_URL } from "../constans/api";
 import { useState, useEffect } from 'react';
 import { type Actividad } from '../interfaces/Actividad';
+import { type EstudianteActividad } from '../interfaces/EstudianteActividad';
 
 interface RespuestaAPI {
     success: boolean;
@@ -143,6 +144,25 @@ export function useActividades() {
         }
     }
 
+    // INSCRITOS EN UNA ACTIVIDAD
+    async function obtenerEstudiantesActividad(id: number): Promise<EstudianteActividad[]> {
+        try {
+            const response = await fetch(`${API_URL}/actividades/${id}/estudiantes`);
+
+            if (!response.ok) {
+                console.error("Error al obtener los inscritos");
+                return [];
+            }
+
+            const data = await response.json();
+            return data;
+
+        } catch (error) {
+            console.error("Error al cargar los inscritos:", error);
+            return [];
+        }
+    }
+
     useEffect(() => {
         fetchActividades();
     }, []);
@@ -154,6 +174,7 @@ export function useActividades() {
         crearActividad,
         actualizarActividad,
         eliminarActividad,
+        obtenerEstudiantesActividad,
         refetch: fetchActividades
     };
 }
