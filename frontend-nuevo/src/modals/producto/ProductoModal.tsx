@@ -49,7 +49,10 @@ export const ProductoModal = ({
 
                 </button>
 
-                <form onSubmit={onSubmit}>
+                {/* noValidate: desactiva los mensajes nativos del navegador
+                    ("debe ser mayor o igual a 0"). Todas las reglas las
+                    valida validarProducto con nuestros propios textos. */}
+                <form onSubmit={onSubmit} noValidate>
 
                     <header className="modal-header">
 
@@ -130,7 +133,7 @@ export const ProductoModal = ({
 
                             <input
                                 type="number"
-                                min={0}
+                                min={1}
                                 max={1000}
                                 value={formData.puntos_requeridos}
                                 onChange={(e) =>
@@ -168,7 +171,7 @@ export const ProductoModal = ({
 
                             <input
                                 type="number"
-                                min={0}
+                                min={1}
                                 value={formData.stock_producto}
                                 onChange={(e) =>
                                     setFormData({
