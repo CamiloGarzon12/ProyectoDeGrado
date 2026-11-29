@@ -53,10 +53,12 @@ const Productos = () => {
 
         if (ok) {
 
-            alertaProductoCreado();
+            // CERRAR PRIMERO Y LUEGO AVISAR
             setShowCrear(false);
             setErrors({});
             setFormData(estadoInicialProducto);
+
+            alertaProductoCreado();
         }
     }
 
@@ -111,9 +113,11 @@ const Productos = () => {
 
         if (res.success) {
 
-            alertaProductoActualizado();
+            // CERRAR PRIMERO Y LUEGO AVISAR
             setShowEditar(false);
             setErrors({});
+
+            alertaProductoActualizado();
 
         } else {
 

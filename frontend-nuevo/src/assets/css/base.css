@@ -593,6 +593,13 @@ textarea {
     visibility: visible;
 }
 
+/* Las alertas (SweetAlert2) siempre por encima de modales y overlays.
+   SweetAlert2 usa div:where(.swal2-container) con z-index 1060, que queda
+   debajo del modal (2000) y del modal de notificaciones (9999). */
+body .swal2-container {
+    z-index: 10000;
+}
+
 .modal-content {
     position: relative;
     width: 100%;

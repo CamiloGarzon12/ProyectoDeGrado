@@ -125,10 +125,11 @@ const Criterios = () => {
 
         if (resultado.success) {
 
-            await alertaCriterioCreado();
+            // CERRAR PRIMERO Y LUEGO AVISAR (si no, la alerta queda detras del modal)
             setShowCrear(false);
             setFormData(estadoInicialFormulario);
             setErrors({});
+            await alertaCriterioCreado();
 
         } else {
 

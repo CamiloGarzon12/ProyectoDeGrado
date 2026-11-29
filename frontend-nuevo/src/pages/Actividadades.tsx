@@ -153,12 +153,13 @@ const Actividades = () => {
 
         if (resultado.success) {
 
-            alertaActividadCreada();
-
+            // CERRAR PRIMERO Y LUEGO AVISAR
             setShowCrear(false);
             setFormActividad(estadoInicialFormulario);
             setErrors({});
             setIntentoEnvio(false);
+
+            alertaActividadCreada();
 
         } else {
 
