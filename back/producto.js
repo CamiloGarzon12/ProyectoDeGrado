@@ -36,6 +36,46 @@ const upload = multer({
 
 
 
+// VALIDACIONES DE CAMPOS (mismas reglas que el frontend)
+const validarCamposProducto = (
+    nombre_producto,
+    descripcion_producto,
+    puntos_requeridos,
+    stock_producto
+) => {
+
+    if (!nombre_producto || !nombre_producto.trim()) {
+        return "El nombre es obligatorio";
+    }
+
+    if (nombre_producto.length > 50) {
+        return "Máximo 50 caracteres";
+    }
+
+    if (!descripcion_producto || !descripcion_producto.trim()) {
+        return "La descripción es obligatoria";
+    }
+
+    if (descripcion_producto.length > 200) {
+        return "Máximo 200 caracteres";
+    }
+
+    if (isNaN(Number(puntos_requeridos)) || Number(puntos_requeridos) <= 0) {
+        return "Debe ser mayor a 0";
+    }
+
+    if (Number(puntos_requeridos) > 1000) {
+        return "No puede ser mayor a 1000";
+    }
+
+    if (isNaN(Number(stock_producto)) || Number(stock_producto) <= 0) {
+        return "Debe ser mayor a 0";
+    }
+
+    return null;
+};
+
+
 // OBTENER PRODUCTOS
 router.get("/", (req, res) => {
 
@@ -64,6 +104,23 @@ router.post("/",upload.single("imagen_producto"),
     (req, res) => {
 
         const {nombre_producto, descripcion_producto, puntos_requeridos, stock_producto} = req.body;
+
+        // VALIDAR CAMPOS (mismas reglas que el frontend)
+        const errorCampos = validarCamposProducto(
+            nombre_producto,
+            descripcion_producto,
+            puntos_requeridos,
+            stock_producto
+        );
+
+        if (errorCampos) {
+            return res.status(400).json({ mensaje: errorCampos });
+        }
+
+        // LA IMAGEN ES OBLIGATORIA AL CREAR
+        if (!req.file) {
+            return res.status(400).json({ mensaje: "Debe seleccionar una imagen" });
+        }
 
         const imagen_producto =
             req.file
@@ -130,6 +187,17 @@ router.put("/:id",upload.single("imagen_producto"), (request, response) => {
             motivo_cambio
         } = request.body;
 
+        // VALIDAR CAMPOS (mismas reglas que el frontend)
+        const errorCampos = validarCamposProducto(
+            nombre_producto,
+            descripcion_producto,
+            puntos_requeridos,
+            stock_producto
+        );
+
+        if (errorCampos) {
+            return response.status(400).json({ mensaje: errorCampos });
+        }
 
         const sqlRedencion = `
             SELECT COUNT(*) AS total

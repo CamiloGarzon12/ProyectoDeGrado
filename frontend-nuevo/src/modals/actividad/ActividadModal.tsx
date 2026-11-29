@@ -79,7 +79,11 @@ export const ActividadModal = ({
 
                 </header>
 
-                <form onSubmit={onSubmit}>
+                {/* noValidate: desactiva los mensajes nativos del navegador
+                    ("debe ser mayor o igual a 0"). Todas las reglas las
+                    valida la página con nuestros propios textos (incluida
+                    la fecha, que se compara con hoy en Actividadades). */}
+                <form onSubmit={onSubmit} noValidate>
 
                     {Object.keys(errors).length > 0 && (
                         <div className="form-error-alert">

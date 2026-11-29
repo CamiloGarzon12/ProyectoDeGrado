@@ -12,6 +12,79 @@ const puntosExtra = {
     Organizador: 5
 };
 
+// CONSULTA COMO PROMESA (para poder validar antes de continuar)
+const consultar = (sql, parametros = []) =>
+    new Promise((resolver, rechazar) => {
+        db.query(sql, parametros, (error, resultados) => {
+            if (error) {
+                rechazar(error);
+            } else {
+                resolver(resultados);
+            }
+        });
+    });
+
+// VALIDACIONES DE CAMPOS (mismas reglas que el frontend)
+const validarCamposActividad = (
+    nombre_actividad,
+    descripcion_actividad,
+    fecha_actividad,
+    localizacion_actividad,
+    puntos_actividad
+) => {
+
+    if (!nombre_actividad || !nombre_actividad.trim()) {
+        return "El nombre es obligatorio";
+    }
+
+    if (nombre_actividad.length < 3) {
+        return "Mínimo 3 caracteres";
+    }
+
+    if (nombre_actividad.length > 50) {
+        return "Máximo 50 caracteres";
+    }
+
+    if (!fecha_actividad) {
+        return "La fecha es obligatoria";
+    }
+
+    if (!descripcion_actividad || !descripcion_actividad.trim()) {
+        return "La descripción es obligatoria";
+    }
+
+    if (descripcion_actividad.length > 300) {
+        return "Máximo 300 caracteres";
+    }
+
+    if (!localizacion_actividad || !localizacion_actividad.trim()) {
+        return "La ubicación es obligatoria";
+    }
+
+    if (localizacion_actividad.length > 50) {
+        return "Máximo 50 caracteres";
+    }
+
+    if (
+        puntos_actividad === null ||
+        puntos_actividad === undefined ||
+        puntos_actividad === "" ||
+        isNaN(Number(puntos_actividad))
+    ) {
+        return "Los puntos son obligatorios";
+    }
+
+    if (Number(puntos_actividad) <= 0) {
+        return "Los puntos deben ser mayores a 0";
+    }
+
+    if (Number(puntos_actividad) > 100) {
+        return "Los puntos no pueden ser mayores a 100";
+    }
+
+    return null;
+};
+
 // GET  OBTENER LAS ACTIVIDADES
 router.get("/", (request, response) => {
     const sql = `
@@ -59,7 +132,7 @@ router.get("/", (request, response) => {
 
 
 // POST CREAR UNA ACTIVIDAD
-router.post("/", (request, response) => {
+router.post("/", async (request, response) => {
     const { 
         nombre_actividad, 
         descripcion_actividad, 
@@ -70,6 +143,58 @@ router.post("/", (request, response) => {
         id_area 
     } = request.body;
 
+    // VALIDAR QUE LOS CUPOS SEA UN NÚMERO ENTERO MAYOR QUE 0
+    if (!Number.isInteger(Number(cupos_actividad)) || Number(cupos_actividad) <= 0 ) {
+
+        return response.status(400).json({
+             mensaje: "Los cupos deben ser un número entero mayor que 0."
+        });
+    }
+
+    // VALIDAR CAMPOS (mismas reglas que el frontend)
+    const errorCampos = validarCamposActividad(
+        nombre_actividad,
+        descripcion_actividad,
+        fecha_actividad,
+        localizacion_actividad,
+        puntos_actividad
+    );
+
+    if (errorCampos) {
+        return response.status(400).json({ mensaje: errorCampos });
+    }
+
+    // VALIDAR QUE EL ÁREA EXISTA Y QUE NO EXISTA OTRA ACTIVIDAD CON ESE NOMBRE
+    try {
+
+        const resultadoArea = await consultar(
+            "SELECT id_area FROM area WHERE id_area = ?",
+            [id_area]
+        );
+
+        if (resultadoArea.length === 0) {
+            return response.status(400).json({ mensaje: "Seleccione un área" });
+        }
+
+        const resultadoDuplicado = await consultar(
+            `
+                SELECT COUNT(*) AS total
+                FROM actividad
+                WHERE LOWER(TRIM(nombre_actividad)) = LOWER(TRIM(?))
+            `,
+            [nombre_actividad]
+        );
+
+        if (Number(resultadoDuplicado[0].total) > 0) {
+            return response.status(400).json({
+                mensaje: "Ya existe una actividad con ese nombre"
+            });
+        }
+
+    } catch (error) {
+        console.error("Error al validar la actividad:", error);
+        return response.status(500).json(error);
+    }
 
     const sql = `
         INSERT INTO actividad 
@@ -89,7 +214,7 @@ router.post("/", (request, response) => {
 
 
 // PUT  EDITAR UNA ACTIVIDAD 
-router.put("/:id", (request, response) => {
+router.put("/:id", async (request, response) => {
 
     const id = request.params.id;
 
@@ -110,6 +235,52 @@ router.put("/:id", (request, response) => {
         return response.status(400).json({
              mensaje: "Los cupos deben ser un número entero mayor que 0."
         });
+    }
+
+    // VALIDAR LOS DEMÁS CAMPOS (mismas reglas que el frontend)
+    const errorCampos = validarCamposActividad(
+        nombre_actividad,
+        descripcion_actividad,
+        fecha_actividad,
+        localizacion_actividad,
+        puntos_actividad
+    );
+
+    if (errorCampos) {
+        return response.status(400).json({ mensaje: errorCampos });
+    }
+
+    // VALIDAR QUE EL ÁREA EXISTA Y QUE NO EXISTA OTRA ACTIVIDAD CON ESE NOMBRE
+    try {
+
+        const resultadoArea = await consultar(
+            "SELECT id_area FROM area WHERE id_area = ?",
+            [id_area]
+        );
+
+        if (resultadoArea.length === 0) {
+            return response.status(400).json({ mensaje: "Seleccione un área" });
+        }
+
+        const resultadoDuplicado = await consultar(
+            `
+                SELECT COUNT(*) AS total
+                FROM actividad
+                WHERE LOWER(TRIM(nombre_actividad)) = LOWER(TRIM(?))
+                  AND id_actividad <> ?
+            `,
+            [nombre_actividad, id]
+        );
+
+        if (Number(resultadoDuplicado[0].total) > 0) {
+            return response.status(400).json({
+                mensaje: "Ya existe una actividad con ese nombre"
+            });
+        }
+
+    } catch (error) {
+        console.error("Error al validar la actividad:", error);
+        return response.status(500).json(error);
     }
 
     const sqlValidar = `

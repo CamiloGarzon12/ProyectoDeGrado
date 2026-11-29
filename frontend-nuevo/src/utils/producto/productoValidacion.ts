@@ -10,11 +10,19 @@ export const validarProducto = (
     if (!data.nombre_producto?.trim()) {
         errores.nombre_producto =
             "El nombre es obligatorio";
+
+    } else if (data.nombre_producto.length > 50) {
+        errores.nombre_producto =
+            "Máximo 50 caracteres";
     }
 
     if (!data.descripcion_producto?.trim()) {
         errores.descripcion_producto =
             "La descripción es obligatoria";
+
+    } else if (data.descripcion_producto.length > 200) {
+        errores.descripcion_producto =
+            "Máximo 200 caracteres";
     }
 
     if (

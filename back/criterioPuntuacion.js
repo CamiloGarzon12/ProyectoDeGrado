@@ -2,6 +2,48 @@ const express = require("express");
 const router = express.Router();
 const db = require("./BASEDEDATOS/conexionBaseDeDatos");
 
+// CONSULTA COMO PROMESA (para poder validar antes de continuar)
+const consultar = (sql, parametros = []) =>
+    new Promise((resolver, rechazar) => {
+        db.query(sql, parametros, (error, resultados) => {
+            if (error) {
+                rechazar(error);
+            } else {
+                resolver(resultados);
+            }
+        });
+    });
+
+// VALIDACIONES DE CAMPOS (mismas reglas que el frontend)
+const validarCamposCriterio = (nombre, descripcion, puntos) => {
+
+    if (!nombre || !nombre.trim()) {
+        return "El nombre es obligatorio";
+    }
+
+    if (nombre.length < 3) {
+        return "Mínimo 3 caracteres";
+    }
+
+    if (nombre.length > 80) {
+        return "Máximo 80 caracteres";
+    }
+
+    if (!descripcion || !descripcion.trim()) {
+        return "La descripción es obligatoria";
+    }
+
+    if (descripcion.length > 300) {
+        return "Máximo 300 caracteres";
+    }
+
+    if (isNaN(Number(puntos)) || Number(puntos) <= 0) {
+        return "Los puntos deben ser mayores a 0";
+    }
+
+    return null;
+};
+
 // GET -- OBTENER LOS CRITERIOS
 router.get("/", (request, response) => {
     const sql = `
@@ -26,8 +68,43 @@ router.get("/", (request, response) => {
 });
 
 // POST -- CREAR UN CRITERIO
-router.post("/", (request, response) => {
+router.post("/", async (request, response) => {
     const { nombre, descripcion, puntos } = request.body;
+
+    // VALIDAR CAMPOS (mismas reglas que el frontend)
+    const errorCampos = validarCamposCriterio(nombre, descripcion, puntos);
+
+    if (errorCampos) {
+        return response.status(400).json({ mensaje: errorCampos });
+    }
+
+    // VALIDAR QUE NO EXISTA UN CRITERIO IGUAL
+    try {
+        const sqlDuplicado = `
+            SELECT COUNT(*) AS total
+            FROM criterioPuntuacion
+            WHERE LOWER(TRIM(nombre)) = LOWER(TRIM(?))
+              AND LOWER(TRIM(COALESCE(descripcion, ''))) = LOWER(TRIM(?))
+              AND puntos = ?
+        `;
+
+        const resultadoDuplicado = await consultar(
+            sqlDuplicado,
+            [nombre, descripcion, Number(puntos)]
+        );
+
+        if (Number(resultadoDuplicado[0].total) > 0) {
+            return response.status(400).json({
+                mensaje: "Ya existe un criterio igual"
+            });
+        }
+
+    } catch (error) {
+        console.error("Error al verificar criterio duplicado:", error);
+        return response.status(500).json({
+            mensaje: "Error al verificar criterios duplicados."
+        });
+    }
 
     const sql = `
         INSERT INTO CriterioPuntuacion 
@@ -45,11 +122,47 @@ router.post("/", (request, response) => {
 });
 
 // PUT -- EDITAR UN CRITERIO
-router.put("/:id", (request, response) => {
+router.put("/:id", async (request, response) => {
 
     const id = request.params.id;
     const { nombre, descripcion, puntos, motivo_cambio } = request.body;
-    
+
+    // VALIDAR CAMPOS (mismas reglas que el frontend)
+    const errorCampos = validarCamposCriterio(nombre, descripcion, puntos);
+
+    if (errorCampos) {
+        return response.status(400).json({ mensaje: errorCampos });
+    }
+
+    // VALIDAR QUE NO EXISTA UN CRITERIO IGUAL (ignorandose a si mismo)
+    try {
+        const sqlDuplicado = `
+            SELECT COUNT(*) AS total
+            FROM criterioPuntuacion
+            WHERE LOWER(TRIM(nombre)) = LOWER(TRIM(?))
+              AND LOWER(TRIM(COALESCE(descripcion, ''))) = LOWER(TRIM(?))
+              AND puntos = ?
+              AND id_criterio <> ?
+        `;
+
+        const resultadoDuplicado = await consultar(
+            sqlDuplicado,
+            [nombre, descripcion, Number(puntos), id]
+        );
+
+        if (Number(resultadoDuplicado[0].total) > 0) {
+            return response.status(400).json({
+                mensaje: "Ya existe un criterio igual"
+            });
+        }
+
+    } catch (error) {
+        console.error("Error al verificar criterio duplicado:", error);
+        return response.status(500).json({
+            mensaje: "Error al verificar criterios duplicados."
+        });
+    }
+
     //Verificar si el criterio ya fue utilizado
     const sqlAsignacion = `
         SELECT COUNT (*) AS total
