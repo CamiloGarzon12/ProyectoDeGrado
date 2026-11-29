@@ -6,8 +6,10 @@ DROP DATABASE IF EXISTS unimayor;
 CREATE DATABASE unimayor;
 USE unimayor;
 
+
+
 /* =========================================================
-TABLA USUARIO
+   TABLA USUARIO
 ========================================================= */
 
 CREATE TABLE usuario (
@@ -16,10 +18,12 @@ CREATE TABLE usuario (
     correo_usuario VARCHAR(50) NOT NULL UNIQUE,
     contrasena_usuario VARCHAR(255) NULL,
     rol_usuario VARCHAR(15) NOT NULL
+
 ) ENGINE=InnoDB;
 
+
 /* =========================================================
-TABLA AREA
+   TABLA AREA
 ========================================================= */
 
 CREATE TABLE area (
@@ -27,6 +31,7 @@ CREATE TABLE area (
     nombre_area VARCHAR(50) NOT NULL UNIQUE,
     descripcion_area VARCHAR(200) NOT NULL,
     linea_estrategica VARCHAR(200) NOT NULL,
+
     id_usuario_responsable INT NOT NULL,
 
     CONSTRAINT fk_area_usuario
@@ -37,8 +42,9 @@ CREATE TABLE area (
 
 ) ENGINE=InnoDB;
 
+
 /* =========================================================
-TABLA ACTIVIDAD
+   TABLA ACTIVIDAD
 ========================================================= */
 
 CREATE TABLE actividad (
@@ -46,6 +52,7 @@ CREATE TABLE actividad (
 
     nombre_actividad VARCHAR(50) NOT NULL,
     descripcion_actividad TEXT NOT NULL,
+    cupos_actividad INT NOT NULL,
 
     fecha_actividad DATE NOT NULL,
     localizacion_actividad VARCHAR(50) NOT NULL,
@@ -55,7 +62,10 @@ CREATE TABLE actividad (
     id_area INT NOT NULL,
 
     CONSTRAINT chk_puntos_actividad
-    CHECK (puntos_actividad > 0),
+    CHECK (puntos_actividad > 0 AND puntos_actividad <= 100),
+
+    CONSTRAINT chk_cupos_actividad
+    CHECK (cupos_actividad > 0),
 
     CONSTRAINT fk_actividad_area
     FOREIGN KEY (id_area)
@@ -65,25 +75,19 @@ CREATE TABLE actividad (
 
 ) ENGINE=InnoDB;
 
+
 /* =========================================================
-TABLA ESTUDIANTE
+   TABLA ESTUDIANTE
 ========================================================= */
 
 CREATE TABLE estudiante (
     id_estudiante INT AUTO_INCREMENT PRIMARY KEY,
-
     nombre_estudiante VARCHAR(50) NOT NULL,
-
     codigo_estudiante INT NOT NULL UNIQUE,
-
     programa_estudiante VARCHAR(50) NOT NULL,
-
     facultad_estudiante VARCHAR(50) NOT NULL,
-
     correo_estudiante VARCHAR(50) NOT NULL UNIQUE,
-
     semestre_estudiante VARCHAR(20) NOT NULL,
-
     puntos_acumulados INT NOT NULL DEFAULT 0,
 
     CONSTRAINT chk_puntos_estudiante
@@ -91,17 +95,15 @@ CREATE TABLE estudiante (
 
 ) ENGINE=InnoDB;
 
+
 /* =========================================================
-TABLA CRITERIO PUNTUACION
+   TABLA CRITERIO PUNTUACION
 ========================================================= */
 
 CREATE TABLE criterioPuntuacion (
     id_criterio INT AUTO_INCREMENT PRIMARY KEY,
-
     nombre VARCHAR(100) NOT NULL,
-
     descripcion TEXT,
-
     puntos INT NOT NULL,
 
     CONSTRAINT chk_criterio_puntos
@@ -109,19 +111,17 @@ CREATE TABLE criterioPuntuacion (
 
 ) ENGINE=InnoDB;
 
+
 /* =========================================================
-TABLA PARTICIPACION
+   TABLA PARTICIPACION
 ========================================================= */
 
 CREATE TABLE participacion (
     id_participacion INT AUTO_INCREMENT PRIMARY KEY,
-
     fecha_participacion DATE NOT NULL,
-
     tipo_participacion VARCHAR(50) NOT NULL,
-
+    
     id_actividad INT NOT NULL,
-
     id_estudiante INT NOT NULL,
 
     CONSTRAINT uq_participacion
@@ -141,8 +141,39 @@ CREATE TABLE participacion (
 
 ) ENGINE=InnoDB;
 
+
 /* =========================================================
-TABLA CATALOGO
+   TABLA PARTICIPACION_CRITERIO
+========================================================= */
+
+CREATE TABLE participacion_criterio (
+    id_participacion_Criterio INT AUTO_INCREMENT PRIMARY KEY,
+    id_participacion INT NOT NULL,
+    id_criterio INT NULL,
+
+    nombre_criterio_aplicado VARCHAR(100) NOT NULL,
+    puntos_criterio_aplicado INT NOT NULL,
+
+    CONSTRAINT fk_part_crit_participacion
+    FOREIGN KEY (id_participacion)
+    REFERENCES participacion(id_participacion)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT,
+
+    CONSTRAINT fk_part_crit_criterio
+    FOREIGN KEY (id_criterio)
+    REFERENCES criterioPuntuacion(id_criterio)
+    ON UPDATE CASCADE
+    ON DELETE SET NULL,
+
+    CONSTRAINT chk_puntos_criterio_aplicado
+    CHECK (puntos_criterio_aplicado > 0)
+
+) ENGINE=InnoDB;
+
+
+/* =========================================================
+   TABLA CATALOGO
 ========================================================= */
 
 CREATE TABLE catalogo (
@@ -154,30 +185,25 @@ CREATE TABLE catalogo (
 
 ) ENGINE=InnoDB;
 
+
 /* =========================================================
-TABLA PRODUCTO
+   TABLA PRODUCTO
 ========================================================= */
 
 CREATE TABLE producto (
     id_producto INT AUTO_INCREMENT PRIMARY KEY,
-
     id_catalogo INT NOT NULL,
-
     nombre_producto VARCHAR(50) NOT NULL,
-
     descripcion_producto VARCHAR(200) NOT NULL,
-
     puntos_requeridos INT NOT NULL,
-
     stock_producto INT NOT NULL,
-
     imagen_producto VARCHAR(255),
 
     CONSTRAINT chk_puntos_producto
-    CHECK (puntos_requeridos > 0),
+    CHECK (puntos_requeridos > 0 AND puntos_requeridos <= 1000),
 
     CONSTRAINT chk_stock_producto
-    CHECK (stock_producto >= 0),
+    CHECK (stock_producto > 0),
 
     CONSTRAINT fk_producto_catalogo
     FOREIGN KEY (id_catalogo)
@@ -187,22 +213,24 @@ CREATE TABLE producto (
 
 ) ENGINE=InnoDB;
 
+
 /* =========================================================
-TABLA REDENCION
+   TABLA REDENCION
 ========================================================= */
 
 CREATE TABLE redencion (
     id_redencion INT AUTO_INCREMENT PRIMARY KEY,
-
     fecha_redencion DATE NOT NULL,
-
     puntos_usados INT NOT NULL,
-
+    puntos_antes INT NULL,
+    puntos_despues INT NULL,
     estado_redencion VARCHAR(15) NOT NULL,
 
-    id_estudiante INT NOT NULL,
+    nombre_producto_redimido VARCHAR(50) NOT NULL,
+    imagen_producto_redimido VARCHAR(255) NULL,
 
-    id_producto INT NOT NULL,
+    id_estudiante INT NOT NULL,
+    id_producto INT NULL,
 
     CONSTRAINT chk_puntos_redencion
     CHECK (puntos_usados > 0),
@@ -217,29 +245,24 @@ CREATE TABLE redencion (
     FOREIGN KEY (id_producto)
     REFERENCES producto(id_producto)
     ON UPDATE CASCADE
-    ON DELETE RESTRICT
+    ON DELETE SET NULL
 
 ) ENGINE=InnoDB;
 
+
 /* =========================================================
-TABLA HISTORIAL
+   TABLA HISTORIAL
 ========================================================= */
 
 CREATE TABLE historial (
     id_historial INT AUTO_INCREMENT PRIMARY KEY,
-
     fecha_historial DATE NOT NULL,
-
     puntos_obtenidos INT NOT NULL,
-
     descripcion_accion VARCHAR(200) NOT NULL,
-
     tipo_accion VARCHAR(20) NOT NULL,
-
     id_estudiante INT NOT NULL,
-
+    
     id_criterio INT NULL,
-
     id_participacion INT NULL,
 
     CONSTRAINT fk_historial_estudiante
@@ -262,9 +285,11 @@ CREATE TABLE historial (
 
 ) ENGINE=InnoDB;
 
+
 /* =========================================================
-TABLA HISTORIAL DE CAMBIOS
+   TABLA HISTORIAL_CAMBIOS
 ========================================================= */
+
 CREATE TABLE historial_cambios (
     id_cambio INT AUTO_INCREMENT PRIMARY KEY,
     tipo_cambio VARCHAR(30) NOT NULL,
@@ -276,6 +301,12 @@ CREATE TABLE historial_cambios (
     id_estudiante INT NULL,
     id_actividad INT NULL,
     id_participacion INT NULL,
+    id_producto INT NULL,
+    id_criterio INT NULL,
+
+    /* =====================================================
+       RELACIONES
+    ===================================================== */
 
     CONSTRAINT fk_cambio_usuario
     FOREIGN KEY (id_usuario)
@@ -299,5 +330,18 @@ CREATE TABLE historial_cambios (
     FOREIGN KEY (id_participacion)
     REFERENCES participacion(id_participacion)
     ON UPDATE CASCADE
+    ON DELETE SET NULL,
+
+    CONSTRAINT fk_cambio_producto
+    FOREIGN KEY (id_producto)
+    REFERENCES producto(id_producto)
+    ON UPDATE CASCADE
+    ON DELETE SET NULL,
+
+    CONSTRAINT fk_cambio_criterio
+    FOREIGN KEY (id_criterio)
+    REFERENCES criterioPuntuacion(id_criterio)
+    ON UPDATE CASCADE
     ON DELETE SET NULL
-);
+
+) ENGINE=InnoDB;
