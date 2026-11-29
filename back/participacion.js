@@ -12,6 +12,18 @@ const puntosExtra = {
     Organizador: 5
 };
 
+// CONSULTA COMO PROMESA (para poder validar antes de continuar)
+const consultar = (sql, parametros = []) =>
+    new Promise((resolver, rechazar) => {
+        db.query(sql, parametros, (error, resultados) => {
+            if (error) {
+                rechazar(error);
+            } else {
+                resolver(resultados);
+            }
+        });
+    });
+
 
 // GET - OBTENER ELEMENTOS PARTICIPACION
 router.get("/", (request, response) => {
@@ -54,7 +66,7 @@ router.get("/", (request, response) => {
 
 // POST - REGISTRAR PARTICIPACION
 
-router.post("/", (request, response) => {
+router.post("/", async (request, response) => {
 
     const {
         id_estudiante,
@@ -64,8 +76,41 @@ router.post("/", (request, response) => {
         tipo_participacion
     } = request.body;
 
-    
-    
+    // VALIDAR CAMPOS (mismas reglas que el frontend)
+
+    if (!fecha_participacion) {
+        return response.status(400).json({
+            mensaje: "La fecha es obligatoria"
+        });
+    }
+
+    if (!tipo_participacion || !puntosExtra[tipo_participacion]) {
+        return response.status(400).json({
+            mensaje: "Seleccione un tipo de participación"
+        });
+    }
+
+    // VALIDAR QUE EL ESTUDIANTE EXISTA
+    // (si no existe, la participación quedaría sin estudiante y sus puntos huérfanos)
+
+    try {
+
+        const resultadoEstudiante = await consultar(
+            "SELECT id_estudiante FROM estudiante WHERE id_estudiante = ?",
+            [id_estudiante]
+        );
+
+        if (resultadoEstudiante.length === 0) {
+            return response.status(404).json({
+                mensaje: "Estudiante no encontrado"
+            });
+        }
+
+    } catch (error) {
+        console.error("Error al validar el estudiante:", error);
+        return response.status(500).json(error);
+    }
+
     db.query(`
         SELECT 
             puntos_actividad, 

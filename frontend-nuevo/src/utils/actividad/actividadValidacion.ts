@@ -21,10 +21,10 @@ export const validarFormulario = (
         nuevosErrores.nombre_actividad =
             "Mínimo 3 caracteres";
 
-    } else if (data.nombre_actividad.length > 80) {
+    } else if (data.nombre_actividad.length > 50) {
 
         nuevosErrores.nombre_actividad =
-            "Máximo 80 caracteres";
+            "Máximo 50 caracteres";
     }
 
     const nombreExiste = actividades.some(act =>
@@ -93,10 +93,10 @@ export const validarFormulario = (
         nuevosErrores.localizacion_actividad =
             "La ubicación es obligatoria";
 
-    } else if (data.localizacion_actividad.length > 120) {
+    } else if (data.localizacion_actividad.length > 50) {
 
         nuevosErrores.localizacion_actividad =
-            "Máximo 120 caracteres";
+            "Máximo 50 caracteres";
     }
 
 

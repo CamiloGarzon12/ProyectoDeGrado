@@ -19,6 +19,32 @@ router.get("/", (req, res) => {
 
 router.post("/", (request, response) => {
     const { id_estudiante, id_criterio, id_participacion, puntos_obtenidos, descripcion_accion } = request.body;
+
+    // VALIDAR DATOS (mismas reglas que el frontend)
+
+    if (!id_estudiante) {
+        return response.status(400).json({
+            mensaje: "Debe indicar el estudiante"
+        });
+    }
+
+    if (
+        puntos_obtenidos === null ||
+        puntos_obtenidos === undefined ||
+        puntos_obtenidos === "" ||
+        isNaN(Number(puntos_obtenidos))
+    ) {
+        return response.status(400).json({
+            mensaje: "Los puntos deben ser un número"
+        });
+    }
+
+    if (!descripcion_accion || !descripcion_accion.trim()) {
+        return response.status(400).json({
+            mensaje: "Debe indicar la descripción de la acción"
+        });
+    }
+
     const fecha = new Date().toISOString().split('T')[0]; 
 
     const queryHistorial = `
