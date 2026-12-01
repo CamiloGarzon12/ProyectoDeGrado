@@ -5,7 +5,15 @@ const db = require("./BASEDEDATOS/conexionBaseDeDatos");
 
 // GET - OBTENER TODAS LAS AREAS
 router.get("/", (request, response) => {
-    db.query("SELECT * FROM area", (error, results) => {
+    const sql = `
+        SELECT
+            id_area,
+            nombre_area,
+            descripcion_area
+        FROM area
+    `;
+
+    db.query(sql, (error, results) => {
         if (error) {
             response.status(500).json(error);
         }

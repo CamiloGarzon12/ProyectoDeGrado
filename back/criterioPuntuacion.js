@@ -48,7 +48,10 @@ const validarCamposCriterio = (nombre, descripcion, puntos) => {
 router.get("/", (request, response) => {
     const sql = `
         SELECT
-            cp.*,
+            cp.id_criterio,
+            cp.nombre,
+            cp.descripcion,
+            cp.puntos,
             EXISTS (
                 SELECT 1
                 FROM historial h

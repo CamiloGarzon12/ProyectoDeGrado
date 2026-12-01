@@ -79,8 +79,19 @@ const validarCamposProducto = (
 // OBTENER PRODUCTOS
 router.get("/", (req, res) => {
 
+    const sql = `
+        SELECT
+            id_producto,
+            nombre_producto,
+            descripcion_producto,
+            puntos_requeridos,
+            stock_producto,
+            imagen_producto
+        FROM producto
+    `;
+
     db.query(
-        "SELECT * FROM producto",
+        sql,
         (err, results) => {
 
             if (err) {

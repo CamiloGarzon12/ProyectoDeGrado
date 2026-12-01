@@ -3,7 +3,19 @@ const router = express.Router();
 const db = require("./BASEDEDATOS/conexionBaseDeDatos");
 
 router.get("/", (req, res) => {
-    db.query("SELECT * FROM estudiante", (err, results) => {
+    const sql = `
+        SELECT
+            id_estudiante,
+            nombre_estudiante,
+            codigo_estudiante,
+            programa_estudiante,
+            facultad_estudiante,
+            semestre_estudiante,
+            puntos_acumulados
+        FROM estudiante
+    `;
+
+    db.query(sql, (err, results) => {
         if (err) return res.status(500).json(err);
         res.json(results);
     });
@@ -29,7 +41,18 @@ router.post("/", (req, res) => {
 
 router.get("/buscar/:codigo", (req, res) => {
     const { codigo } = req.params;
-    const query = "SELECT * FROM estudiante WHERE codigo_estudiante = ?";
+    const query = `
+        SELECT
+            id_estudiante,
+            nombre_estudiante,
+            codigo_estudiante,
+            programa_estudiante,
+            facultad_estudiante,
+            semestre_estudiante,
+            puntos_acumulados
+        FROM estudiante
+        WHERE codigo_estudiante = ?
+    `;
 
     db.query(query, [codigo], (err, results) => {
         if (err) return res.status(500).json({ error: "Error de base de datos" });

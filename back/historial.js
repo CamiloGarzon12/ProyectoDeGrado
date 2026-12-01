@@ -5,7 +5,16 @@ const db = require("./BASEDEDATOS/conexionBaseDeDatos");
 // Obtener todo el historial (para llenar la tabla de la derecha)
 router.get("/", (req, res) => {
     const query = `
-        SELECT h.*, e.nombre_estudiante 
+        SELECT
+            h.id_historial,
+            h.fecha_historial,
+            h.puntos_obtenidos,
+            h.descripcion_accion,
+            h.tipo_accion,
+            h.id_estudiante,
+            h.id_criterio,
+            h.id_participacion,
+            e.nombre_estudiante
         FROM historial h
         JOIN estudiante e ON h.id_estudiante = e.id_estudiante
         ORDER BY h.fecha_historial DESC
