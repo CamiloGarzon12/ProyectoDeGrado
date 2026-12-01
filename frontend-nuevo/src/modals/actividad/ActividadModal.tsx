@@ -1,32 +1,22 @@
 import { type Actividad } from "../../interfaces/Actividad";
 import { obtenerFechaHoy } from "../../utils/actividad/actividadHelpers";
+import { BuscadorSelect } from "../../components/BuscadorSelect";
 
 interface Props {
-
     showCrear: boolean;
     showEditar: boolean;
-
     formActividad: Partial<Actividad>;
-
     errors: Record<string, string>;
-
     areas: any[];
-
     botonDeshabilitado: boolean;
-
     onClose: () => void;
-
-    onSubmit: (
-        e: React.FormEvent
-    ) => void;
-
+    onSubmit: (e: React.FormEvent) => void;
     onInputChange: (
         e: React.ChangeEvent<
-            HTMLInputElement |
-            HTMLSelectElement |
-            HTMLTextAreaElement
+            HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
         >
     ) => void;
+    onAreaChange: (value: string) => void;
 }
 
 export const ActividadModal = ({
@@ -38,69 +28,49 @@ export const ActividadModal = ({
     botonDeshabilitado,
     onClose,
     onSubmit,
-    onInputChange
+    onInputChange,
+    onAreaChange
 }: Props) => {
-
-    if (!showCrear && !showEditar)
+    if (!showCrear && !showEditar) {
         return null;
+    }
+
+    const opcionesAreas = areas.map((area) => ({
+        value: String(area.id_area),
+        label: area.nombre_area
+    }));
 
     return (
-
         <section className="modal-overlay show-modal">
-
             <section className="modal-content">
-
                 <header className="modal-header">
-
                     <div>
-
                         <h3>
-
-                            {showCrear
-                                ? "Nueva Actividad"
-                                : "Editar Actividad"}
-
+                            {showCrear ? "Nueva Actividad" : "Editar Actividad"}
                         </h3>
 
-                        <p>
-                            Ingrese los detalles de la actividad
-                        </p>
-
+                        <p>Ingrese los detalles de la actividad</p>
                     </div>
 
                     <button
+                        type="button"
                         className="btn-close-modal"
                         onClick={onClose}
                     >
-
                         <i className="fa-solid fa-xmark"></i>
-
                     </button>
-
                 </header>
 
-                {/* noValidate: desactiva los mensajes nativos del navegador
-                    ("debe ser mayor o igual a 0"). Todas las reglas las
-                    valida la página con nuestros propios textos (incluida
-                    la fecha, que se compara con hoy en Actividadades). */}
                 <form onSubmit={onSubmit} noValidate>
-
                     {Object.keys(errors).length > 0 && (
                         <div className="form-error-alert">
                             <i className="fa-solid fa-circle-exclamation"></i>
-
                             Faltan campos obligatorios por completar
-
                         </div>
-
                     )}
 
                     <div className="form-grid">
-
-                        {/* NOMBRE */}
-
                         <div className="form-group">
-
                             <label>
                                 Nombre
                                 <span className="required">*</span>
@@ -109,14 +79,12 @@ export const ActividadModal = ({
                             <input
                                 type="text"
                                 name="nombre_actividad"
-                                placeholder="Ej: Torneo de Fútbol"
+                                placeholder="Ej: Torneo de Futbol"
                                 value={formActividad.nombre_actividad || ""}
                                 onChange={onInputChange}
                                 maxLength={80}
                                 className={`form-input ${
-                                    errors.nombre_actividad
-                                        ? "input-error"
-                                        : ""
+                                    errors.nombre_actividad ? "input-error" : ""
                                 }`}
                             />
 
@@ -125,19 +93,13 @@ export const ActividadModal = ({
                             </small>
 
                             {errors.nombre_actividad && (
-
                                 <span className="error-text">
                                     {errors.nombre_actividad}
                                 </span>
-
                             )}
-
                         </div>
 
-                        {/* FECHA */}
-
                         <div className="form-group">
-
                             <label>
                                 Fecha
                                 <span className="required">*</span>
@@ -150,73 +112,46 @@ export const ActividadModal = ({
                                 onChange={onInputChange}
                                 min={obtenerFechaHoy()}
                                 className={`form-input ${
-                                    errors.fecha_actividad
-                                        ? "input-error"
-                                        : ""
+                                    errors.fecha_actividad ? "input-error" : ""
                                 }`}
                             />
 
                             {errors.fecha_actividad && (
-
                                 <span className="error-text">
                                     {errors.fecha_actividad}
                                 </span>
-
                             )}
-
                         </div>
 
-                        {/* AREA */}
-
+                        {/* AREA ESTRATEGICA */}
                         <div className="form-group">
-
                             <label>
-                                Área Estratégica
+                                Area Estrategica
                                 <span className="required">*</span>
                             </label>
 
-                            <select
-                                name="id_area"
-                                value={formActividad.id_area || ""}
-                                onChange={onInputChange}
-                                className={`form-input ${
-                                    errors.id_area
-                                        ? "input-error"
+                            <BuscadorSelect
+                                opciones={opcionesAreas}
+                                value={
+                                    formActividad.id_area
+                                        ? String(formActividad.id_area)
                                         : ""
-                                }`}
-                            >
-
-                                <option value="">
-                                    Seleccione un área
-                                </option>
-
-                                {areas.map(a => (
-
-                                    <option
-                                        key={a.id_area}
-                                        value={a.id_area}
-                                    >
-                                        {a.nombre_area}
-                                    </option>
-
-                                ))}
-
-                            </select>
+                                }
+                                onChange={onAreaChange}
+                                placeholder="Escriba para buscar un area..."
+                                className={
+                                    errors.id_area ? "input-error" : ""
+                                }
+                            />
 
                             {errors.id_area && (
-
                                 <span className="error-text">
                                     {errors.id_area}
                                 </span>
-
                             )}
-
                         </div>
 
-                        {/* PUNTOS */}
-
                         <div className="form-group">
-
                             <label>
                                 Puntos
                                 <span className="required">*</span>
@@ -230,49 +165,45 @@ export const ActividadModal = ({
                                 min={0}
                                 max={100}
                                 className={`form-input ${
-                                    errors.puntos_actividad
-                                        ? "input-error"
-                                        : ""
+                                    errors.puntos_actividad ? "input-error" : ""
                                 }`}
                             />
 
                             {errors.puntos_actividad && (
-
                                 <span className="error-text">
                                     {errors.puntos_actividad}
                                 </span>
-
                             )}
+                        </div>
 
-                        </div>  
-
-                        <div className ="form-group">
+                        <div className="form-group">
                             <label>
                                 Cupos
                                 <span className="required">*</span>
                             </label>
 
-                            <input type="number" 
-                                name="cupos_actividad" 
+                            <input
+                                type="number"
+                                name="cupos_actividad"
                                 value={formActividad.cupos_actividad ?? ""}
                                 onChange={onInputChange}
                                 min={1}
                                 step={1}
                                 className={`form-input ${
-                                    errors.cupos
-                                        ? "input-error"
-                                        : ""
-                                
+                                    errors.cupos ? "input-error" : ""
                                 }`}
                             />
+
+                            {errors.cupos && (
+                                <span className="error-text">
+                                    {errors.cupos}
+                                </span>
+                            )}
                         </div>
 
-                        {/* UBICACION */}
-
                         <div className="form-group full-width">
-
                             <label>
-                                Ubicación
+                                Ubicacion
                                 <span className="required">*</span>
                             </label>
 
@@ -295,21 +226,15 @@ export const ActividadModal = ({
                             </small>
 
                             {errors.localizacion_actividad && (
-
                                 <span className="error-text">
                                     {errors.localizacion_actividad}
                                 </span>
-
                             )}
-
                         </div>
 
-                        {/* DESCRIPCION */}
-
                         <div className="form-group full-width">
-
                             <label>
-                                Descripción
+                                Descripcion
                                 <span className="required">*</span>
                             </label>
 
@@ -332,21 +257,14 @@ export const ActividadModal = ({
                             </small>
 
                             {errors.descripcion_actividad && (
-
                                 <span className="error-text">
                                     {errors.descripcion_actividad}
                                 </span>
-
                             )}
-
                         </div>
-
                     </div>
 
-                    {/* FOOTER */}
-
                     <footer className="modal-footer">
-
                         <button
                             type="button"
                             className="btn-cancel"
@@ -360,19 +278,11 @@ export const ActividadModal = ({
                             className="btn-primary"
                             disabled={botonDeshabilitado}
                         >
-
-                            {showCrear
-                                ? "Crear"
-                                : "Guardar Cambios"}
-
+                            {showCrear ? "Crear" : "Guardar Cambios"}
                         </button>
-
                     </footer>
-
                 </form>
-
             </section>
-
         </section>
     );
 };

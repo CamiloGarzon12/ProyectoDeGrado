@@ -88,13 +88,13 @@ const Actividades = () => {
         useState<Partial<Actividad>>(estadoInicialFormulario);
 
     // =========================
-    // FORM COMPLETO
+    // FORMULARIO
     // =========================
 
     const botonDeshabilitado = false;
 
     // =========================
-    // INPUTS
+    // INPUTS DEL FORMULARIO
     // =========================
 
     const manejarCambioInput = (
@@ -103,8 +103,6 @@ const Actividades = () => {
 
         const { name, value } = e.target;
 
-        // Los campos numéricos conservan "" mientras están vacíos para que
-        // se pueda borrar el 0 o el valor actual antes de escribir otro.
         const esCampoNumerico =
             name === 'puntos_actividad' ||
             name === 'cupos_actividad';
@@ -118,8 +116,28 @@ const Actividades = () => {
                         ? parsearNumeroInput(value)
                         : value
         };
-        console.log("CAMBIO:", name, value);
-        console.log("NUEVO FORMULARIO:", nuevoFormulario);
+
+        setFormActividad(nuevoFormulario);
+
+        if (intentoEnvio) {
+            const nuevosErrores =
+                validarFormulario(nuevoFormulario, actividades);
+
+            setErrors(nuevosErrores);
+        }
+    };
+
+    // =========================
+    // CAMBIO DEL AREA ESTRATEGICA
+    // =========================
+
+    const manejarCambioArea = (value: string) => {
+
+        const nuevoFormulario = {
+            ...formActividad,
+            id_area: value === "" ? undefined : Number(value)
+        };
+
         setFormActividad(nuevoFormulario);
 
         if (intentoEnvio) {
@@ -162,7 +180,6 @@ const Actividades = () => {
 
         if (resultado.success) {
 
-            // CERRAR PRIMERO Y LUEGO AVISAR
             setShowCrear(false);
             setFormActividad(estadoInicialFormulario);
             setErrors({});
@@ -200,7 +217,8 @@ const Actividades = () => {
             return;
         }
 
-        const errores = validarFormulario(formActividad, actividades);
+        const errores =
+            validarFormulario(formActividad, actividades);
 
         setErrors(errores);
 
@@ -209,6 +227,7 @@ const Actividades = () => {
         let motivo_cambio = "";
 
         if ((formActividad.inscritos ?? 0) > 0) {
+
             setShowEditar(false);
 
             const result = await alertaMotivoEdicion();
@@ -216,26 +235,31 @@ const Actividades = () => {
             if (!result.isConfirmed) {
                 return;
             }
-            motivo_cambio = result.value.trim();
-        }                     
-        const resultado = await actualizarActividad (
-                formActividad.id_actividad,
-                formActividad as Actividad, 
-                motivo_cambio
-            );
 
-        if(resultado.success){
+            motivo_cambio = result.value.trim();
+        }
+
+        const resultado = await actualizarActividad(
+            formActividad.id_actividad,
+            formActividad as Actividad,
+            motivo_cambio
+        );
+
+        if (resultado.success) {
+
             setShowEditar(false);
             setErrors({});
             setIntentoEnvio(false);
+
             alertaActividadActualizada();
 
-        }else{
+        } else {
+
             setShowEditar(false);
             setErrors({});
             setIntentoEnvio(false);
-            alertaErrorActualizar(resultado.mensaje);
 
+            alertaErrorActualizar(resultado.mensaje);
         }
     }
 
@@ -244,17 +268,20 @@ const Actividades = () => {
     // =========================
 
     async function ejecutarEliminacion(id: number) {
+
         const result = await alertaConfirmarEliminacion();
+
         if (!result.isConfirmed) return;
 
         const motivo_cambio = result.value;
-        const resultado = await eliminarActividad(id, motivo_cambio);
+
+        const resultado =
+            await eliminarActividad(id, motivo_cambio);
 
         if (resultado.success) {
             alertaActividadEliminada();
         } else {
             alertaErrorEliminar(resultado.mensaje);
-
         }
     }
 
@@ -282,7 +309,8 @@ const Actividades = () => {
 
     const abrirFormularioEdicion = (actividad: Actividad) => {
 
-        const fechaSoloDia = actividad.fecha_actividad.split('T')[0];
+        const fechaSoloDia =
+            actividad.fecha_actividad.split('T')[0];
 
         setFormActividad({
             ...actividad,
@@ -300,11 +328,18 @@ const Actividades = () => {
 
     const hoy = obtenerFechaHoy();
 
-    const actividadesFiltradas =
-        filtrarActividades(actividades, busqueda, fechaBusquedaInicio, fechaBusquedaFin);
+    const actividadesFiltradas = filtrarActividades(
+        actividades,
+        busqueda,
+        fechaBusquedaInicio,
+        fechaBusquedaFin
+    );
 
     const esActividadActiva = (actividad: Actividad) => {
-        const fecha = actividad.fecha_actividad?.split("T")[0];
+
+        const fecha =
+            actividad.fecha_actividad?.split("T")[0];
+
         return !!fecha && fecha >= hoy;
     };
 
@@ -312,7 +347,9 @@ const Actividades = () => {
         actividadesFiltradas.filter(esActividadActiva);
 
     const actividadesInactivas =
-        actividadesFiltradas.filter(actividad => !esActividadActiva(actividad));
+        actividadesFiltradas.filter(
+            actividad => !esActividadActiva(actividad)
+        );
 
     const actividadesVisibles =
         tab === "activas"
@@ -331,12 +368,15 @@ const Actividades = () => {
         );
     }
 
+    // =========================
+    // VISTA
+    // =========================
+
     return (
         <section className="view-container">
 
             <ActividadHeader
                 onNuevaActividad={() => {
-
                     setFormActividad(estadoInicialFormulario);
                     setErrors({});
                     setIntentoEnvio(false);
@@ -390,6 +430,7 @@ const Actividades = () => {
                 areas={areas}
                 botonDeshabilitado={botonDeshabilitado}
                 onInputChange={manejarCambioInput}
+                onAreaChange={manejarCambioArea}
                 onClose={() => {
                     setShowCrear(false);
                     setShowEditar(false);

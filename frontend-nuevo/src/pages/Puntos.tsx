@@ -5,20 +5,20 @@ import {
     alertaEstudianteNoEncontrado,
 } from "../alerts/puntos/puntosAlerts";
 
-import {PuntosHeader} from "../sections/puntos/PuntosHeader";
-import {PuntosFormulario} from "../sections/puntos/PuntosFormulario";
-import {PuntosHistorial} from "../sections/puntos/PuntosHistorial";
+import { PuntosHeader } from "../sections/puntos/PuntosHeader";
+import { PuntosFormulario } from "../sections/puntos/PuntosFormulario";
+import { PuntosHistorial } from "../sections/puntos/PuntosHistorial";
 
 import "../assets/css/puntos.css";
 
 const PuntosPage = () => {
 
-  const {
-    participaciones,
-    estudianteActual,
-    totalDescontados,
-    buscarEstudiante,
-} = usePuntos();
+    const {
+        participaciones,
+        estudianteActual,
+        totalDescontados,
+        buscarEstudiante,
+    } = usePuntos();
 
     const [codigo, setCodigo] = useState("");
 
@@ -30,53 +30,46 @@ const PuntosPage = () => {
     // BUSCAR ESTUDIANTE
     // =========================
 
-    const handleBuscar = async (
-            e: React.MouseEvent<HTMLButtonElement>
-        ) => {
+    const handleBuscar = async () => {
 
-            e.preventDefault();
+        setErrors(prev => ({
+            ...prev,
+            codigo: "",
+            estudiante: ""
+        }));
 
-            setErrors(prev => ({
-                ...prev,
-                codigo: "",
-                estudiante: ""
-            }));
-
-            if (!codigo.trim()) {
-
-                setErrors(prev => ({
-                    ...prev,
-                    codigo: "Ingrese un código"
-                }));
-
-                return;
-            }
-
-            const estudiante =
-                await buscarEstudiante(codigo);
-
-            if (!estudiante) {
-
-                alertaEstudianteNoEncontrado();
-
-                setErrors(prev => ({
-                    ...prev,
-                    codigo: "Código no válido"
-                }));
-
-                return;
-            }
+        if (!codigo.trim()) {
 
             setErrors(prev => ({
                 ...prev,
-                codigo: "",
-                estudiante: ""
+                codigo: "Ingrese un código"
             }));
-        };
 
+            return;
+        }
+
+        const estudiante = await buscarEstudiante(codigo.trim());
+
+        if (!estudiante) {
+
+            alertaEstudianteNoEncontrado();
+
+            setErrors(prev => ({
+                ...prev,
+                codigo: "Código no válido"
+            }));
+
+            return;
+        }
+
+        setErrors(prev => ({
+            ...prev,
+            codigo: "",
+            estudiante: ""
+        }));
+    };
 
     return (
-
         <section className="view-container">
 
             <PuntosHeader />
@@ -92,16 +85,15 @@ const PuntosPage = () => {
                     setErrors={setErrors}
                 />
 
-              <PuntosHistorial
-                participaciones={participaciones}
-                totalPuntos={Number(estudianteActual?.puntos_acumulados || 0)}
-                totalDescontados={totalDescontados}
-                fechaInicio={fechaInicio}
-                setFechaInicio={setFechaInicio}
-
-                fechaFin={fechaFin}
-                setFechaFin={setFechaFin}
-            />
+                <PuntosHistorial
+                    participaciones={participaciones}
+                    totalPuntos={Number(estudianteActual?.puntos_acumulados || 0)}
+                    totalDescontados={totalDescontados}
+                    fechaInicio={fechaInicio}
+                    setFechaInicio={setFechaInicio}
+                    fechaFin={fechaFin}
+                    setFechaFin={setFechaFin}
+                />
 
             </section>
 

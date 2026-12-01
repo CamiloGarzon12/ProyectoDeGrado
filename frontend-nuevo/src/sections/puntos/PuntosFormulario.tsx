@@ -1,4 +1,3 @@
-
 interface Props {
     codigo: string;
     setCodigo: (value: string) => void;
@@ -7,7 +6,7 @@ interface Props {
 
     errors: Record<string, string>;
 
-    onBuscar: (e: React.MouseEvent<HTMLButtonElement>) => void;
+    onBuscar: () => void;
 
     setErrors: React.Dispatch<React.SetStateAction<Record<string, string>>>;
 }
@@ -24,15 +23,20 @@ export const PuntosFormulario = ({
     return (
         <section className="panel-asignacion">
 
-
             <header className="card-header">
                 <i className="fa-solid fa-plus-circle icon-blue"></i>
                 <h3>Consultar participaciones</h3>
             </header>
-            <form className="panel-formulario">
 
+            <form
+                className="panel-formulario"
+                onSubmit={(e) => {
+                    e.preventDefault();
+                    onBuscar();
+                }}
+            >
 
-                {/* CÓDIGO */}
+                {/* CODIGO */}
                 <div className="form-group">
 
                     <label>
@@ -59,9 +63,8 @@ export const PuntosFormulario = ({
                         />
 
                         <button
-                            type="button"
+                            type="submit"
                             className="btn btn-search"
-                            onClick={onBuscar}
                             title="Buscar Estudiante"
                         >
                             <i className="fa-solid fa-magnifying-glass"></i>
@@ -70,7 +73,9 @@ export const PuntosFormulario = ({
                     </div>
 
                     {errors.codigo && (
-                        <small className="error-text">{errors.codigo}</small>
+                        <small className="error-text">
+                            {errors.codigo}
+                        </small>
                     )}
                 </div>
 
@@ -81,7 +86,7 @@ export const PuntosFormulario = ({
                         {estudianteActual.nombre_estudiante}
                     </div>
                 )}
-               
+
             </form>
         </section>
     );

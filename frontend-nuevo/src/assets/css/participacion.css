@@ -1,4 +1,3 @@
-
 /* =========================
    LAYOUT
 ========================= */
@@ -115,44 +114,100 @@
 
 .participacion-table {
     table-layout: fixed;
+    width: 100%;
+    min-width: 850px;
 }
 
-/* ANCHOS DE COLUMNA */
+/* ANCHOS DE LAS SEIS COLUMNAS */
+
+/* ESTUDIANTE */
 .participacion-table th:nth-child(1),
 .participacion-table td:nth-child(1) {
-    width: 28%;
+    width: 20%;
 }
 
+/* ACTIVIDAD */
 .participacion-table th:nth-child(2),
 .participacion-table td:nth-child(2) {
-    width: 25%;
+    width: 21%;
 }
 
+/* CRITERIO */
 .participacion-table th:nth-child(3),
 .participacion-table td:nth-child(3) {
-    width: 17%;
-    text-align: center;
+    width: 23%;
 }
 
+/* TIPO */
 .participacion-table th:nth-child(4),
 .participacion-table td:nth-child(4) {
-    width: 15%;
+    width: 13%;
     text-align: center;
 }
 
+/* FECHA */
 .participacion-table th:nth-child(5),
 .participacion-table td:nth-child(5) {
-    width: 15%;
+    width: 13%;
     text-align: center;
 }
 
+/* ACCIONES */
+.participacion-table th:nth-child(6),
+.participacion-table td:nth-child(6) {
+    width: 10%;
+    min-width: 100px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* ENCABEZADOS */
 .participacion-table th {
     white-space: nowrap;
 }
 
+/* CELDAS */
 .participacion-table td {
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+/* CONTENIDO DE LA COLUMNA DE ACCIONES */
+.participacion-table td:nth-child(6) {
+    overflow: visible;
+}
+
+.participacion-table td:nth-child(6) .cell-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+/* BOTONES DE EDITAR Y ELIMINAR */
+.participacion-table td:nth-child(6) .btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-width: 30px;
+    min-height: 30px;
+    visibility: visible;
+    opacity: 1;
+}
+
+/* CRITERIO Y PUNTOS */
+.participacion-table .criterio-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.participacion-table .criterio-puntos {
+    font-size: 0.85rem;
+    color: #666;
 }
 
 /* =========================
@@ -161,7 +216,7 @@
 
 @media (max-width: 900px) {
     .participacion-table {
-        min-width: 650px;
+        min-width: 850px;
     }
 
     .participacion-table th,
@@ -183,4 +238,53 @@
     .codigo-estudiante-group {
         grid-column: 1;
     }
+}
+
+/* =========================
+   BUSCADOR DE OPCIONES
+========================= */
+
+.buscador-select {
+    position: relative;
+    width: 100%;
+}
+
+.buscador-select-opciones {
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 0;
+    right: 0;
+    max-height: 220px;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+    z-index: 1000;
+}
+
+.buscador-select-opcion {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    background: #ffffff;
+    color: #333333;
+    text-align: left;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.buscador-select-opcion:hover,
+.buscador-select-opcion:focus {
+    background: #e9f2ff;
+    color: #0d6efd;
+    outline: none;
+}
+
+.buscador-select-vacio {
+    padding: 12px;
+    color: #6c757d;
+    font-size: 13px;
+    text-align: center;
 }

@@ -36,7 +36,6 @@ export const ParticipacionTable = ({
     };
 
     return (
-
         <section className="card table-card">
 
             <header className="card-header bg-white">
@@ -46,9 +45,10 @@ export const ParticipacionTable = ({
 
             <section className="search-bar-container">
                 <div className="search-wrapper">
-                    <div className="date-field">
 
+                    <div className="date-field">
                         <label>Desde</label>
+
                         <input
                             type="date"
                             value={fechaInicio}
@@ -56,24 +56,22 @@ export const ParticipacionTable = ({
                                 const nuevaFecha = e.target.value;
                                 setFechaInicio(nuevaFecha);
 
-                                // Si "Hasta" queda antes de "Desde", se limpia
                                 if (fechaFin && fechaFin < nuevaFecha) {
                                     setFechaFin("");
                                 }
                             }}
                         />
-
                     </div>
 
                     <div className="date-field">
                         <label>Hasta</label>
+
                         <input
                             type="date"
                             value={fechaFin}
                             min={fechaInicio}
                             onChange={(e) => setFechaFin(e.target.value)}
                         />
-
                     </div>
 
                 </div>
@@ -84,15 +82,15 @@ export const ParticipacionTable = ({
                 disabled={!hayFiltros}
                 flotante
             />
-            
-            <div className="table-responsive">
 
+            <div className="table-responsive">
                 <table className="data-table participacion-table">
 
                     <thead>
                         <tr>
                             <th>Estudiante</th>
                             <th>Actividad</th>
+                            <th>Criterio</th>
                             <th>Tipo</th>
                             <th>Fecha</th>
                             <th>Acciones</th>
@@ -102,10 +100,9 @@ export const ParticipacionTable = ({
                     <tbody>
 
                         {!estudianteEncontrado ? (
-
                             <tr>
                                 <td
-                                    colSpan={5}
+                                    colSpan={6}
                                     style={{
                                         textAlign: "center",
                                         padding: "20px"
@@ -114,12 +111,10 @@ export const ParticipacionTable = ({
                                     Busque un estudiante para visualizar o registrar participaciones.
                                 </td>
                             </tr>
-
                         ) : participaciones.length === 0 ? (
-
                             <tr>
                                 <td
-                                    colSpan={5}
+                                    colSpan={6}
                                     style={{
                                         textAlign: "center",
                                         padding: "20px"
@@ -128,26 +123,19 @@ export const ParticipacionTable = ({
                                     El estudiante aún no tiene participaciones registradas.
                                 </td>
                             </tr>
-
                         ) : (
-
                             participaciones.map((p: Participacion) => (
-
                                 <ParticipacionRow
                                     key={p.id_participacion}
                                     participacion={p}
                                     onEdit={onEdit}
                                     onDelete={onDelete}
                                 />
-
                             ))
-
                         )}
 
                     </tbody>
-
                 </table>
-
             </div>
 
         </section>
