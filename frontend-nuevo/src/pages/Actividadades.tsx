@@ -11,6 +11,9 @@ from '../constans/actividad/actividadInitialState';
 import { validarFormulario }
 from '../utils/actividad/actividadValidacion';
 
+import { parsearNumeroInput }
+from '../utils/numeros/numeroInput';
+
 import { filtrarActividades }
 from '../utils/actividad/actividadFiltros';
 
@@ -100,14 +103,20 @@ const Actividades = () => {
 
         const { name, value } = e.target;
 
+        // Los campos numéricos conservan "" mientras están vacíos para que
+        // se pueda borrar el 0 o el valor actual antes de escribir otro.
+        const esCampoNumerico =
+            name === 'puntos_actividad' ||
+            name === 'cupos_actividad';
+
         const nuevoFormulario = {
             ...formActividad,
             [name]:
-                name === 'id_area' ||
-                name === 'puntos_actividad' ||
-                name === 'cupos_actividad'
+                name === 'id_area'
                     ? Number(value)
-                    : value
+                    : esCampoNumerico
+                        ? parsearNumeroInput(value)
+                        : value
         };
         console.log("CAMBIO:", name, value);
         console.log("NUEVO FORMULARIO:", nuevoFormulario);
