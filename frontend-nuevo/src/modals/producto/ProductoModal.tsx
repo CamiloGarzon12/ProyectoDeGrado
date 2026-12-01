@@ -1,5 +1,6 @@
 import { API_URL } from "../../constans/api";
 import { type Producto } from "../../interfaces/Producto";
+import { parsearNumeroInput } from "../../utils/numeros/numeroInput";
 
 interface Props {
 
@@ -140,7 +141,9 @@ export const ProductoModal = ({
                                     setFormData({
                                         ...formData,
                                         puntos_requeridos:
-                                            Number(e.target.value)
+                                            parsearNumeroInput(
+                                                e.target.value
+                                            ) as number
                                     })
                                 }
                                 className={
@@ -177,7 +180,9 @@ export const ProductoModal = ({
                                     setFormData({
                                         ...formData,
                                         stock_producto:
-                                            Number(e.target.value)
+                                            parsearNumeroInput(
+                                                e.target.value
+                                            ) as number
                                     })
                                 }
                                 className={

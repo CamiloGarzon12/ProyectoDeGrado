@@ -5,6 +5,7 @@ import { type CriterioPuntuacion } from '../interfaces/CriterioPuntuacion';
 import { CriterioPuntuacionRow } from '../components/CriterioPuntuacionRow';
 
 import { CriterioModal } from '../modals/criterio/CriterioModal';
+import { parsearNumeroInput } from '../utils/numeros/numeroInput';
 
 import Swal from 'sweetalert2';
 
@@ -98,7 +99,7 @@ const Criterios = () => {
 
         setFormData({
             ...formData,
-            [name]: name === "puntos" ? Number(value) : value
+            [name]: name === "puntos" ? parsearNumeroInput(value) : value
         });
 
         if (errors[name]) {
