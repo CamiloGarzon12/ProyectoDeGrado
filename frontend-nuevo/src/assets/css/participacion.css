@@ -4,9 +4,11 @@
 
 .participacion-grid {
     display: grid;
-    grid-template-columns: minmax(400px, 0.85fr) minmax(500px, 1.3fr);
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr);
     gap: 25px;
     align-items: start;
+    width: 100%;
+    min-width: 0;
 }
 
 .participacion-page-header {
@@ -52,7 +54,7 @@
 
 .participacion-form {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 14px;
     column-gap: 16px;
     padding: 18px 20px;
@@ -112,10 +114,18 @@
    TABLA
 ========================= */
 
-.participacion-table {
-    table-layout: fixed;
+.table-responsive {
     width: 100%;
-    min-width: 850px;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+}
+
+.participacion-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    border-collapse: collapse;
 }
 
 /* ANCHOS DE LAS SEIS COLUMNAS */
@@ -123,78 +133,63 @@
 /* ESTUDIANTE */
 .participacion-table th:nth-child(1),
 .participacion-table td:nth-child(1) {
-    width: 20%;
+    width: 19%;
 }
 
 /* ACTIVIDAD */
 .participacion-table th:nth-child(2),
 .participacion-table td:nth-child(2) {
-    width: 21%;
+    width: 20%;
 }
 
 /* CRITERIO */
 .participacion-table th:nth-child(3),
 .participacion-table td:nth-child(3) {
-    width: 23%;
+    width: 21%;
 }
 
 /* TIPO */
 .participacion-table th:nth-child(4),
 .participacion-table td:nth-child(4) {
-    width: 13%;
+    width: 14%;
     text-align: center;
 }
 
 /* FECHA */
 .participacion-table th:nth-child(5),
 .participacion-table td:nth-child(5) {
-    width: 13%;
+    width: 14%;
     text-align: center;
 }
 
 /* ACCIONES */
 .participacion-table th:nth-child(6),
 .participacion-table td:nth-child(6) {
-    width: 10%;
-    min-width: 100px;
+    width: 12%;
     text-align: center;
-    white-space: nowrap;
 }
 
 /* ENCABEZADOS */
 .participacion-table th {
-    white-space: nowrap;
+    padding: 10px 5px;
+    font-size: 0.78rem;
+    white-space: normal;
+    overflow-wrap: break-word;
 }
 
 /* CELDAS */
 .participacion-table td {
-    overflow: hidden;
-    text-overflow: ellipsis;
+    padding: 10px 5px;
+    font-size: 0.78rem;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    vertical-align: middle;
 }
 
-/* CONTENIDO DE LA COLUMNA DE ACCIONES */
-.participacion-table td:nth-child(6) {
-    overflow: visible;
-}
-
-.participacion-table td:nth-child(6) .cell-content {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    white-space: nowrap;
-}
-
-/* BOTONES DE EDITAR Y ELIMINAR */
-.participacion-table td:nth-child(6) .btn-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    min-width: 30px;
-    min-height: 30px;
-    visibility: visible;
-    opacity: 1;
+/* CONTENIDO DE CELDAS */
+.participacion-table .cell-content {
+    min-width: 0;
+    max-width: 100%;
 }
 
 /* CRITERIO Y PUNTOS */
@@ -202,34 +197,66 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 4px;
+    gap: 3px;
 }
 
 .participacion-table .criterio-puntos {
-    font-size: 0.85rem;
+    font-size: 0.75rem;
     color: #666;
+}
+
+/* TIPO DE PARTICIPACION */
+.participacion-table .badge-tipo {
+    display: inline-block;
+    max-width: 100%;
+    padding: 5px 7px;
+    font-size: 0.7rem;
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+/* BOTONES DE ACCIONES */
+.participacion-table td:nth-child(6) .cell-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: nowrap;
+}
+
+.participacion-table td:nth-child(6) .btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    visibility: visible;
+    opacity: 1;
 }
 
 /* =========================
    RESPONSIVE
 ========================= */
 
-@media (max-width: 900px) {
-    .participacion-table {
-        min-width: 850px;
+@media (max-width: 1000px) {
+    .participacion-grid {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .participacion-table th,
     .participacion-table td {
-        padding: 10px 8px;
-        font-size: 0.8rem;
+        padding: 9px 5px;
+        font-size: 0.75rem;
     }
 }
 
 @media (max-width: 700px) {
-    .participacion-grid,
     .participacion-form {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .participacion-form .form-error-alert,
@@ -237,6 +264,18 @@
     .participacion-form .btn-submit-form,
     .codigo-estudiante-group {
         grid-column: 1;
+    }
+
+    .participacion-table th,
+    .participacion-table td {
+        padding: 7px 3px;
+        font-size: 0.7rem;
+    }
+
+    .participacion-table td:nth-child(6) .btn-icon {
+        flex-basis: 24px;
+        width: 24px;
+        height: 24px;
     }
 }
 
